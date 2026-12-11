@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-HK" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past Exams 近三年試題詳解（廣東話版）· COMP2011</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="algorithms.css">
+  <script src="past-exams-data.js" defer></script>
+  <script src="algorithms.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span>COMP2011 <small>Data Structures Lab</small></span></a>
+    <nav aria-label="Study resources">
+      <a class="notes-link" href="index.html">Interactive lab</a> ·
+      <a class="notes-link" href="tutorials.html">Tutorial guide</a> ·
+      <a class="notes-link" href="notes.html">Course notes</a> ·
+      <a class="notes-link" href="algorithms.html">經典演算法</a> ·
+      <a class="notes-link" href="past-exams.html" aria-current="page">Past Exams (2023–2026)</a>
+    </nav>
+  </header>
+
+  <main class="algo-app">
+    <aside class="algo-sidebar" aria-label="Past exam questions">
+      <div class="sidebar-heading">PAST EXAMS · 2023–2026</div>
+      <h1>歷屆試題詳解</h1>
+      <p>收錄近三年 Final Exam 程式題，廣東話解釋邏輯 + 零 import 純 Java 滿分寫法。</p>
+      <div class="algo-search-wrap">
+        <label for="algo-search" class="mobile-topic-label">搜尋試題</label>
+        <input id="algo-search" class="algo-search" type="search" placeholder="搜尋：2023, AVL, wealthGap, RedBlack...">
+      </div>
+      <div class="navigation-heading">全部題目 <span id="algo-count">0</span></div>
+      <div id="algo-nav"></div>
+    </aside>
+
+    <section class="algo-main" aria-live="polite">
+      <div class="algo-inner">
+        <div class="algo-mobile-bar">
+          <label for="algo-mobile-select" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">揀試題</label>
+          <select id="algo-mobile-select" class="algo-mobile-select"></select>
+        </div>
+
+        <div class="eyebrow"><span id="algo-group">PAST EXAM</span><span class="dot"></span><span id="algo-index">01 / 01</span></div>
+        <h2 id="algo-title" class="algo-title"></h2>
+        <p id="algo-subtitle" class="algo-subtitle"></p>
+        <div id="algo-badges" class="algo-header-badges"></div>
+
+        <div class="algo-card story">
+          <h3>10歲小朋友都明嘅解題思路</h3>
+          <p id="algo-story"></p>
+        </div>
+
+        <div class="algo-card">
+          <h3>滿分邏輯與考試陷阱</h3>
+          <ol id="algo-logic"></ol>
+        </div>
+
+        <div class="algo-card">
+          <h3>逐步例子</h3>
+          <pre id="algo-example" class="algo-example-box"></pre>
+        </div>
+
+        <div class="algo-code-header">
+          <div class="section-label">💻 純 Java 解答 <small>ZERO IMPORTS · 零外掛</small></div>
+          <button id="algo-copy" class="algo-copy-btn" type="button">複製 Java Code</button>
+        </div>
+        <pre class="algo-pre"><code id="algo-code"></code></pre>
+        <p class="code-note">對應檔案已儲存喺 <code>code/study/PastExam2023.java</code>、<code>PastExam2025.java</code>、<code>PastExam2026.java</code> 同 <code>.md</code> 題目檔，全部通過 <code>javac</code> 編譯測試。</p>
+
+        <div class="algo-pager">
+          <button id="algo-prev" type="button">← 上一題</button>
+          <button id="algo-next" type="button">下一題 →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-HK" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>經典演算法圖鑑（廣東話版）· COMP2011</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="algorithms.css">
+  <script src="algorithms-data.js" defer></script>
+  <script src="algorithms-data-2.js" defer></script>
+  <script src="algorithms.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span>COMP2011 <small>Data Structures Lab</small></span></a>
+    <nav aria-label="Study resources">
+      <a class="notes-link" href="index.html">Interactive lab</a> ·
+      <a class="notes-link" href="tutorials.html">Tutorial guide</a> ·
+      <a class="notes-link" href="notes.html">Course notes</a> ·
+      <a class="notes-link" href="algorithms.html" aria-current="page">經典演算法 (廣東話)</a> ·
+      <a class="notes-link" href="past-exams.html">Past Exams (2023–2026)</a>
+    </nav>
+  </header>
+
+  <main class="algo-app">
+    <aside class="algo-sidebar" aria-label="Algorithm topics">
+      <div class="sidebar-heading">LEC 1–12 + 經典演算法</div>
+      <h1>演算法圖鑑</h1>
+      <p>用 10 歲小朋友都明嘅廣東話，學晒所有經典演算法（純 Java、零 import）。</p>
+      <div class="algo-search-wrap">
+        <label for="algo-search" class="mobile-topic-label">搜尋演算法</label>
+        <input id="algo-search" class="algo-search" type="search" placeholder="搜尋：Two Heaps, Inversion, AVL...">
+      </div>
+      <div class="navigation-heading">全部演算法 <span id="algo-count">0</span></div>
+      <div id="algo-nav"></div>
+    </aside>
+
+    <section class="algo-main" aria-live="polite">
+      <div class="algo-inner">
+        <div class="algo-mobile-bar">
+          <label for="algo-mobile-search" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">揀演算法 / 搜尋</label>
+          <select id="algo-mobile-select" class="algo-mobile-select"></select>
+        </div>
+
+        <div class="eyebrow"><span id="algo-group">SEARCHING</span><span class="dot"></span><span id="algo-index">01 / 01</span></div>
+        <h2 id="algo-title" class="algo-title"></h2>
+        <p id="algo-subtitle" class="algo-subtitle"></p>
+        <div id="algo-badges" class="algo-header-badges"></div>
+
+        <div class="algo-card story">
+          <h3>10歲小朋友都明嘅故事</h3>
+          <p id="algo-story"></p>
+        </div>
+
+        <div class="algo-card">
+          <h3>核心邏輯（點樣運作？）</h3>
+          <ol id="algo-logic"></ol>
+        </div>
+
+        <div class="algo-card">
+          <h3>逐步例子（跟住行一次）</h3>
+          <pre id="algo-example" class="algo-example-box"></pre>
+        </div>
+
+        <div class="algo-code-header">
+          <div class="section-label">💻 純 Java 程式碼 <small>ZERO IMPORTS · 零外掛</small></div>
+          <button id="algo-copy" class="algo-copy-btn" type="button">複製 Java Code</button>
+        </div>
+        <pre class="algo-pre"><code id="algo-code"></code></pre>
+        <p class="code-note">全部 Java 程式碼都冇任何 <code>import</code>，只用基本陣列（array）同自己寫嘅 class，完全符合 COMP2011 功課同考試要求。</p>
+
+        <div class="algo-pager">
+          <button id="algo-prev" type="button">← 上一個</button>
+          <button id="algo-next" type="button">下一個 →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

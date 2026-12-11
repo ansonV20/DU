@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>COMP2011 · Data Structures Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="line-traces.js" defer></script>
+  <script src="recursive-sorts.js" defer></script>
+  <script src="structures.js" defer></script>
+  <script src="tree-extras.js" defer></script>
+  <script src="running-time.js" defer></script>
+  <script src="sorting-variants.js" defer></script>
+  <script src="visual-guides.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span>COMP2011 <small>Data Structures Lab</small></span></a>
+    <nav aria-label="Study resources"><a class="notes-link" href="tutorials.html">Tutorial guide</a> · <a class="notes-link" href="notes.html">Course notes <span aria-hidden="true">↗</span></a> · <a class="notes-link" href="algorithms.html">經典演算法 (廣東話)</a> · <a class="notes-link" href="past-exams.html">Past Exams (2023–2026)</a></nav>
+  </header>
+  <main class="app">
+    <aside class="sidebar" aria-label="Choose a topic">
+      <div class="sidebar-heading">STUDY GUIDE</div>
+      <h1>Topics</h1>
+      <p>Choose a topic to begin.</p>
+      <label class="mobile-topic-label" for="topic-select">Choose a topic</label>
+      <select id="topic-select" class="mobile-topic-select"></select>
+      <div class="navigation-heading">ALL TOPICS <span id="topic-count"></span></div>
+      <div id="navigation" aria-label="Topics"></div>
+    </aside>
+    <section class="lesson" aria-labelledby="lesson-title">
+      <div class="lesson-inner">
+        <div class="eyebrow"><span id="category">SORTING</span><span class="dot"></span><span id="lesson-index">01 / 16</span></div>
+        <h2 id="lesson-title"></h2>
+        <p id="lead" class="lead"></p>
+        <div class="rule"></div>
+        <div class="section-label">Understand the idea</div>
+        <p id="idea" class="body-copy"></p>
+        <div id="visual-guide" hidden></div>
+        <div id="structure-guide" class="structure-guide" hidden>
+          <h3>Core principle</h3>
+          <p id="structure-principle"></p>
+          <h3>Core methods and boundary cases</h3>
+          <ul id="structure-methods"></ul>
+          <p id="operation-explanation"></p>
+        </div>
+        <div class="complexity-label">AT A GLANCE</div>
+        <div class="complexity" id="complexity"></div>
+        <div id="tree-guide" class="structure-guide" hidden></div>
+        <section class="runtime" aria-labelledby="runtime-title">
+          <h3 id="runtime-title">Running time</h3>
+          <p id="runtime-scope"></p>
+          <div class="runtime-table-wrap">
+            <table>
+              <thead><tr><th scope="col">Best</th><th scope="col">Average</th><th scope="col">Worst</th></tr></thead>
+              <tbody><tr><td id="runtime-best"></td><td id="runtime-average"></td><td id="runtime-worst"></td></tr></tbody>
+            </table>
+          </div>
+          <p id="runtime-note"></p>
+          <p>n is the input size unless stated otherwise. Θ describes a tight growth rate; O is an upper bound. Average depends on its assumptions.</p>
+        </section>
+        <div id="sort-version-control" class="sort-version-control" hidden>
+          <label for="sort-version">Sorting version</label>
+          <select id="sort-version">
+            <option value="iterative">Iterative</option>
+            <option value="recursive">Recursive</option>
+          </select>
+        </div>
+        <p id="sort-version-note" class="code-note" hidden></p>
+        <div id="traversal-control" class="sort-version-control" hidden>
+          <label for="traversal-order">Traversal order</label>
+          <select id="traversal-order">
+            <option value="inorder">Inorder</option>
+            <option value="preorder">Preorder</option>
+            <option value="postorder">Postorder</option>
+          </select>
+        </div>
+        <p id="traversal-description" class="code-note" hidden></p>
+        <div class="section-label code-label">Read the code <small>JAVA · SIMPLIFIED</small></div>
+        <pre><code id="code"></code></pre>
+        <p class="code-note">The Java is illustrative, not executed. JavaScript simulates the shown statements, conditions, calls and returns. Loop checks and assignments may be split into separate steps.</p>
+        <div class="source" id="source"></div>
+      </div>
+    </section>
+    <section class="lab" aria-labelledby="lab-title">
+      <div class="lab-header">
+        <div><div class="eyebrow">VISUALIZATION</div><h2 id="lab-title">Follow each step</h2><p>Use the controls to see how the data changes.</p></div>
+        <span class="lab-number">LAB / <span id="lab-number">01</span></span>
+      </div>
+      <div class="lab-card">
+        <div class="card-top"><span id="visual-kind">ARRAY VIEW</span><span id="step-count">STEP 0 / 0</span></div>
+        <p id="links-note" class="heap-tree-note" hidden>Each card shows actual references, including detached nodes. N0, N1, … identify nodes; head and tail can change. In a circular list, the last next and first prev references wrap around.</p>
+        <div id="visual" class="visual" aria-label="Algorithm visualization"></div>
+        <p id="visual-overflow" class="visual-overflow" hidden>Scroll inside the diagram to see more.</p>
+        <div id="heap-tree-section" class="heap-tree-section" hidden>
+          <div class="card-top"><span>HEAP TREE</span><span id="heap-size"></span></div>
+          <p class="heap-tree-note">The tree shows the unsorted heap. Sorted values remain in the array.</p>
+          <div id="heap-tree" class="visual" aria-label="Heap tree visualization"></div>
+          <p id="heap-tree-overflow" class="visual-overflow" hidden>Scroll inside the tree to see more.</p>
+        </div>
+        <div class="legend" aria-label="Visualization colors"><span><i class="legend-active"></i> Being examined</span><span><i class="legend-done"></i> Complete / found</span><span><i class="legend-neutral"></i> Other values</span></div>
+      </div>
+      <div class="step-panel" aria-live="polite">
+        <div class="step-label"><span class="step-badge" id="step-index">01</span> What is happening?</div>
+        <p id="message"></p>
+        <div class="trace-detail">
+          <div class="trace-label">CODE STEP</div>
+          <code id="trace-code"></code>
+          <div class="trace-label">VALUES AND RESULT</div>
+          <div id="trace-values"></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <label for="progress">Move to a step</label>
+        <input id="progress" type="range" min="0" max="0" value="0">
+      </div>
+      <div class="controls">
+        <button id="previous" class="secondary" type="button"><span aria-hidden="true">←</span> Back</button>
+        <button id="play" class="secondary" type="button">▶ <span>Play</span></button>
+        <button id="next" class="primary" type="button">Next step <span aria-hidden="true">→</span></button>
+        <button id="reset" class="reset-button" type="button">Reset</button>
+      </div>
+      <div class="input-panel">
+        <div class="input-heading"><div><h3>Try your own example</h3><p>Change the values to explore a different result.</p></div><span>EDIT INPUT</span></div>
+        <div id="structure-controls" hidden>
+          <label for="operation">Operation</label>
+          <select id="operation"></select>
+          <label id="operation-value-label" for="operation-value">Value to insert</label>
+          <input id="operation-value" type="number" value="9">
+          <label id="operation-index-label" for="operation-index">Index <span>0 = front; size = end for insertion</span></label>
+          <input id="operation-index" type="number" value="0">
+        </div>
+        <label for="values">Values <span id="values-hint">1–20 integers from -999 to 999, separated by commas</span></label>
+        <div class="input-row"><input id="values" value="7, 3, 8, 2, 5, 1" spellcheck="false" aria-describedby="input-message"><button id="apply" type="button">Apply values</button></div>
+        <label id="target-label" for="target">Search target <span>One integer</span></label>
+        <input id="target" type="number" value="5" aria-describedby="input-message">
+        <p id="input-message" role="status">Choose your own numbers, then step through the trace.</p>
+      </div>
+      <p class="lab-foot">For tree topics, drag nodes to rearrange the drawing. The heap sort tree moves with the trace.</p>
+    </section>
+  </main>
+</body>
+</html>

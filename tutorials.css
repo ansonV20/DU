@@ -1,0 +1,37 @@
+.tutorial-layout { display: grid; grid-template-columns: 220px minmax(0, 900px); justify-content: center; align-items: start; gap: 24px; padding: 32px 24px 64px; }
+.tutorial-sidebar { position: sticky; top: 16px; padding: 18px; border: 1px solid var(--desert-sand); background: #fffcf8; line-height: 1.5; }
+.tutorial-sidebar summary { font-weight: 750; cursor: pointer; }
+.tutorial-sidebar nav { display: grid; gap: 10px; padding-top: 16px; font-size: 14px; }
+.tutorial-sidebar a[aria-current="location"] { font-weight: 800; text-decoration-thickness: 3px; }
+.tutorial-content { width: 100%; margin: 0; min-width: 0; }
+.tutorial-content pre { overflow-x: auto; }
+.tutorial-content h2 { scroll-margin-top: 20px; }
+.tutorial-demo { margin: 22px 0; padding: 18px; border: 1px solid var(--desert-sand); background: var(--linen); }
+.tutorial-demo h3 { margin: 0 0 8px; }
+.tutorial-demo p { margin: 8px 0; }
+.tutorial-demo-output { min-height: 3em; padding: 14px; border: 1px solid var(--desert-sand); background: #fffcf8; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.tutorial-diagram { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 55px; margin: 12px 0; }
+.diagram-tile { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 38px; padding: 5px 8px; border: 1px solid var(--toffee-brown); background: #fffcf8; font-weight: 700; overflow-wrap: anywhere; }
+.diagram-arrow { padding: 0 4px; font-size: 19px; font-weight: 800; }
+.tutorial-tree { width: min(100%, 300px); max-height: 205px; }
+.tutorial-tree line { stroke: var(--desert-sand); stroke-width: 3; }
+.tutorial-tree line.tree-active { stroke: var(--toffee-brown); stroke-width: 4; }
+.tutorial-tree circle { fill: #fffcf8; stroke: var(--desert-sand); stroke-width: 2; }
+.tutorial-tree circle.tree-active { fill: var(--desert-sand); stroke: var(--espresso); }
+.tutorial-tree text { fill: var(--espresso); font-size: 14px; font-weight: 700; }
+.tutorial-chart { margin: 22px 0; padding: 18px; border: 1px solid var(--desert-sand); background: #fffcf8; }
+.tutorial-chart h3 { margin: 0 0 8px; }
+.chart-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(125px, 1fr); align-items: center; gap: 12px; margin-top: 12px; font-size: 13px; }
+.chart-bar { min-width: max-content; padding: 6px 8px; background: var(--espresso); color: #fff; font-weight: 700; }
+.tutorial-demo-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tutorial-demo button { padding: 8px 12px; border: 1px solid var(--toffee-brown); background: #fffcf8; color: var(--espresso); }
+.tutorial-demo button:disabled { opacity: .5; cursor: not-allowed; }
+.tutorial-demo details { margin-top: 12px; }
+.tutorial-demo summary { cursor: pointer; font-weight: 700; }
+#tutorial-map { margin-bottom: 30px; }
+@media (max-width: 760px) {
+  .tutorial-layout { display: block; padding: 16px 12px 40px; }
+  .tutorial-sidebar { position: static; margin-bottom: 16px; }
+  .tutorial-sidebar nav { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+  .chart-row { grid-template-columns: 1fr; gap: 4px; }
+}

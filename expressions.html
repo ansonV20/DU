@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expressions · COMP2011 Data Structures Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="expressions.css">
+  <script src="visual-guides.js" defer></script>
+  <script src="expressions.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span>COMP2011 <small>Data Structures Lab</small></span></a>
+    <a class="notes-link" href="notes.html">Course notes</a>
+  </header>
+  <main class="expression-layout">
+    <aside class="expression-sidebar" aria-label="Expression topic index">
+      <div class="sidebar-heading">STUDY GUIDE</div>
+      <h1>Expressions</h1>
+      <p><a href="index.html">All lab topics</a></p>
+      <nav aria-label="On this page">
+        <a href="#idea" aria-current="location">The idea</a>
+        <a href="#converter">Convert &amp; evaluate</a>
+        <a href="#methods">Conversion methods</a>
+        <a href="#code-example">Java code</a>
+        <a href="#sources">Sources &amp; related topics</a>
+      </nav>
+    </aside>
+    <div class="expression-content">
+      <section id="idea">
+        <div class="eyebrow">STACKS &amp; TREES <span class="dot"></span> LECTURES 3 &amp; 9</div>
+        <h1>One expression,<br>three ways to write it.</h1>
+        <p class="expression-lead">Infix, prefix and postfix change <em>where the operator goes</em>—not what the expression means.</p>
+        <div class="notation-cards">
+          <div><span>01 / INFIX</span><strong>3 + 4</strong><p>Operator <b>between</b> operands.</p></div>
+          <div><span>02 / PREFIX</span><strong>+ 3 4</strong><p>Operator <b>before</b> operands.</p></div>
+          <div><span>03 / POSTFIX</span><strong>3 4 +</strong><p>Operator <b>after</b> operands.</p></div>
+        </div>
+        <p>An <strong>operand</strong> is a value; an <strong>operator</strong> combines two values. Infix uses precedence and parentheses to show grouping. Prefix and postfix use position, so parentheses are not needed for binary operators.</p>
+        <h2>Connect the ideas</h2>
+        <div id="expression-map"></div>
+      </section>
+
+      <section id="converter">
+        <div class="section-kicker">INTERACTIVE WORKBENCH</div>
+        <h2>Build the tree. Read the result.</h2>
+        <p>Enter one expression, then compare the same tree in all three notations. Examples are generated except the two subtraction examples from Lecture 3.</p>
+        <form id="expression-form">
+          <label for="notation">Input notation</label>
+          <select id="notation"><option value="infix">Infix</option><option value="prefix">Prefix</option><option value="postfix">Postfix</option></select>
+          <label for="expression-input">Expression</label>
+          <div class="expression-input-row"><input id="expression-input" value="(3 + 4) * 2" autocomplete="off" aria-describedby="input-help expression-error"><button type="submit">Convert</button></div>
+          <p id="input-help" class="guide-hint">Non-negative whole numbers up to 999; binary +, -, *, / and infix parentheses. Up to 31 tokens and 256 characters. Prefix/postfix tokens must be separated by spaces. No unary minus or variables. Division uses floating-point arithmetic.</p>
+          <p id="expression-error" role="status" aria-live="polite"></p>
+        </form>
+        <div class="guide-controls" aria-label="Example expressions">
+          <button type="button" class="guide-button" data-example="(3 + 4) * 2">Grouping: (3 + 4) * 2</button>
+          <button type="button" class="guide-button" data-example="3 - 2 - 1">Lecture: 3 - 2 - 1</button>
+          <button type="button" class="guide-button" data-example="3 - (2 - 1)">Lecture: 3 - (2 - 1)</button>
+        </div>
+        <div id="expression-result">
+          <div class="output-grid">
+            <div><span>INFIX · INORDER + PARENTHESES</span><code id="out-infix"></code></div>
+            <div><span>PREFIX · PREORDER</span><code id="out-prefix"></code></div>
+            <div><span>POSTFIX · POSTORDER</span><code id="out-postfix"></code></div>
+            <div><span>RESULT</span><strong id="out-value"></strong></div>
+          </div>
+          <h3>Expression tree</h3>
+          <p>Each operator is a parent. Its left and right children are its first and second operands. Read the indented outline from the root; indentation and L/R labels show the branches.</p>
+          <div id="expression-tree" class="expression-tree" aria-label="Expression tree"></div>
+          <details class="guide-details">
+            <summary>Show conversion steps</summary>
+            <p>The trace builds the same tree from your input. Stack entries show subexpressions or operators, depending on the step.</p>
+            <ol id="conversion-steps"></ol>
+          </details>
+          <details class="guide-details">
+            <summary>Show postfix evaluation steps</summary>
+            <p>The rightmost stack entry is the top. Pop the <strong>right</strong> operand first, then the <strong>left</strong>.</p>
+            <ol id="evaluation-steps"></ol>
+          </details>
+        </div>
+      </section>
+
+      <section id="methods">
+        <div class="section-kicker">THE LOGIC</div>
+        <h2>How conversion works</h2>
+        <div class="method-grid">
+          <article><h3>Infix → tree</h3><p>Read left to right. Send values to an output list. Keep operators on a stack. Before pushing an operator, pop operators with higher or equal precedence. Parentheses delay popping until their matching closing parenthesis. Pop the rest at the end; build the tree from the resulting postfix.</p></article>
+          <article><h3>Postfix → tree</h3><p>Read left to right. Push each operand as a leaf. For an operator, pop the right tree, then the left tree; attach them to a new operator node and push it.</p></article>
+          <article><h3>Prefix → tree</h3><p>Read right to left. Push leaves. For an operator, pop the left tree first, then the right tree; join them under the operator.</p></article>
+        </div>
+        <p>For <code>+ - * /</code>, multiplication and division have higher precedence; operators of equal precedence associate left to right. Preorder visits node → left → right; postorder visits left → right → node. Inorder visits left → node → right; add parentheses to preserve the tree’s grouping.</p>
+        <details class="guide-details"><summary>Why parentheses matter: two lecture examples</summary><p><code>(3 - 2) - 1</code> becomes postfix <code>3 2 - 1 -</code> and equals <strong>0</strong>. But <code>3 - (2 - 1)</code> becomes <code>3 2 1 - -</code> and equals <strong>2</strong>. Same values and operators, different trees and results.</p></details>
+      </section>
+
+      <section id="code-example">
+        <div class="section-kicker">JAVA · POSTFIX EVALUATION</div>
+        <h2>Code the stack method</h2>
+        <p>This standalone method expects valid, space-separated non-negative integer operands and binary operators; it validates stack shape and division by zero. The first pop is the right operand. Input: <code>3 2 1 - -</code>; output: <code>2.0</code>.</p>
+        <pre><code>static double evaluatePostfix(String expression) {
+    Deque&lt;Double&gt; stack = new ArrayDeque&lt;&gt;();
+    for (String token : expression.trim().split("\\s+")) {
+        if (token.matches("\\d+")) {
+            stack.push(Double.parseDouble(token));
+        } else {
+            if (!token.matches("[+*/-]") || stack.size() &lt; 2)
+                throw new IllegalArgumentException("Invalid expression");
+            double right = stack.pop();
+            double left = stack.pop();
+            if (token.equals("/") &amp;&amp; right == 0)
+                throw new ArithmeticException("Division by zero");
+            double result;
+            switch (token) {
+                case "+": result = left + right; break;
+                case "-": result = left - right; break;
+                case "*": result = left * right; break;
+                default:  result = left / right;
+            }
+            stack.push(result);
+        }
+    }
+    if (stack.size() != 1)
+        throw new IllegalArgumentException("Invalid expression");
+    return stack.pop();
+}</code></pre>
+        <p>Import <code>java.util.Deque</code> and <code>java.util.ArrayDeque</code>. Each token is processed once: O(n) time and O(n) stack space for n tokens, assuming arithmetic operations are constant time. Java <code>double</code> uses floating-point rounding.</p>
+      </section>
+      <section id="sources">
+        <div class="section-kicker">KEEP LEARNING</div>
+        <h2>Sources &amp; connections</h2>
+        <ul>
+          <li><a href="../lec3-stacks-1.pdf#page=66">Lecture 3, PDF pages 66–68</a>: postfix, subtraction examples and stack evaluation.</li>
+          <li><a href="../lec9-trees-1.pdf#page=41">Lecture 9, PDF pages 41–44</a>: expression trees and traversal orders.</li>
+          <li><a href="index.html">Lab topics: Stack and Binary tree traversals</a> — stack operations evaluate postfix; traversal order produces prefix or postfix.</li>
+        </ul>
+        <p>Infix conversion procedure, interactive converter and other examples are supplementary explanations, not claimed as lecture slides.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

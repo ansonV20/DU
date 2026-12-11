@@ -1,0 +1,468 @@
+<!doctype html>
+<!-- Generated from tutorials-visual.md: pandoc tutorials-visual.md -f markdown -t html5 --template=tutorial-template.html -o tutorials.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial guide · COMP2011</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tutorials.css">
+  <script src="visual-guides.js" defer></script>
+  <script src="tutorials.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">COMP2011 <small>Data Structures Lab</small></a>
+    <nav aria-label="Study resources"><a class="notes-link" href="index.html">Interactive lab</a> · <a class="notes-link" href="notes.html">Course notes</a></nav>
+  </header>
+  <div class="tutorial-layout">
+    <aside class="tutorial-sidebar">
+      <details open>
+        <summary>Tutorial index</summary>
+        <nav aria-label="Tutorial index">
+          <a href="#lab-2-sorting-and-measuring-time">Lab 2 · Sorting</a>
+          <a href="#lab-3-recursion-binary-search-gcd-and-hanoi">Lab 3 · Recursion</a>
+          <a href="#lab-4-a-linked-list-inside-an-array">Lab 4 · List on array</a>
+          <a href="#lab-5-sentinel-and-circular-doubly-linked-lists">Lab 5 · Doubly linked lists</a>
+          <a href="#lab-6-median-of-two-sorted-arrays">Lab 6 · Median</a>
+          <a href="#lab-7-bottom-up-merge-sort">Lab 7 · Merge sort</a>
+          <a href="#lab-9-binary-search-trees">Lab 9 · Search trees</a>
+          <a href="#lab-10-checking-bsts-and-avl-trees">Lab 10 · AVL checks</a>
+          <a href="#lab-11-heaps-and-heap-sort">Lab 11 · Heap sort</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="notes-content tutorial-content">
+      <div id="tutorial-map"></div>
+<h1 id="tutorial-study-guide">Tutorial study guide</h1>
+<p>Nine tutorials · short notes · playable examples.</p>
+<ul>
+<li>Press <strong>Play</strong> or <strong>Next step</strong> to follow
+the logic.</li>
+<li>The examples are generated unless labeled “tutorial example”.</li>
+<li>Source links use PDF page numbers.</li>
+<li>For more depth: <a href="./tutorials.md">detailed tutorial notes —
+Markdown source</a>.</li>
+</ul>
+<h2 id="lab-2-sorting-and-measuring-time">Lab 2: sorting and measuring
+time</h2>
+<p><strong>Source:</strong> <a href="../tut/lab2-1.pdf">lab2-1.pdf</a>,
+pages 2–16.</p>
+<h3 id="three-sorting-rules">Three sorting rules</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sort</th>
+<th>Action</th>
+<th>After one pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selection</td>
+<td>Find the smallest remaining value; swap it forward.</td>
+<td>One more value is fixed on the left.</td>
+</tr>
+<tr>
+<td>Insertion</td>
+<td>Insert the next value into the sorted prefix.</td>
+<td>The sorted prefix grows by one.</td>
+</tr>
+<tr>
+<td>Bubble</td>
+<td>Swap neighboring values that are out of order.</td>
+<td>The largest remaining value reaches the right.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Comparison</strong> = check two values.
+<strong>Swap</strong> = exchange two values.</li>
+<li><strong>Bubble:</strong>
+<code>[4,2,3,1] → [2,3,1,4] → [2,1,3,4] → [1,2,3,4]</code>.</li>
+<li><strong>Insertion:</strong>
+<code>[4,2,3] → [2,4,3] → [2,3,4]</code>.</li>
+<li><strong>Selection:</strong> <code>[4,2,3,1] → [1,2,3,4]</code>;
+later scans still run.</li>
+</ul>
+<p><strong>Early stop:</strong> no swaps in a bubble pass → the array is
+sorted. For <code>n ≥ 2</code>, sorted input then takes Θ(n); worst case
+is Θ(n²).</p>
+<p><strong>Timing:</strong> repeat runs with sorted, reversed and random
+arrays. Computer workload affects elapsed time; it does not change the
+algorithm’s operation count.</p>
+<p><strong>Next:</strong> <a href="#lab-7-bottom-up-merge-sort">merge
+sort</a> joins sorted runs.</p>
+<h2 id="lab-3-recursion-binary-search-gcd-and-hanoi">Lab 3: recursion,
+binary search, GCD and Hanoi</h2>
+<p><strong>Source:</strong> <a
+href="../tut/Lab3_Recursion-1.pdf">Lab3_Recursion-1.pdf</a>, pages
+2–9.</p>
+<h3 id="recursion-smaller-problem-stopping-rule">Recursion = smaller
+problem + stopping rule</h3>
+<p><code>factorial(3) → 3 × factorial(2) → 3 × 2 × factorial(1) → 6</code></p>
+<ul>
+<li><strong>Base case:</strong> stop at
+<code>factorial(1) = 1</code>.</li>
+<li><strong>Recursive step:</strong> solve a smaller problem.</li>
+<li>Use nonnegative inputs for factorial; Java <code>long</code> can
+overflow.</li>
+</ul>
+<h3 id="binary-search">Binary search</h3>
+<p>Input must be sorted. Check the middle; keep only the possible
+half.</p>
+<p><code>[2, 4, 7, 9, 12]</code>, find <code>9</code>: check
+<code>7</code> → keep right → find <code>9</code>.</p>
+<p>If the search range becomes empty, the key is absent. Time: O(log
+n).</p>
+<h3 id="gcd-and-hanoi">GCD and Hanoi</h3>
+<ul>
+<li><strong>GCD</strong> = greatest common divisor. Replace
+<code>(a, b)</code> by <code>(b, a % b)</code> until
+<code>b = 0</code>.</li>
+<li><code>gcd(48,18) → gcd(18,12) → gcd(12,6) → gcd(6,0) = 6</code>.</li>
+<li>Why? The common divisors do not change when using the
+remainder.</li>
+<li><strong>Hanoi:</strong> move <code>n−1</code> disks aside → move
+largest → move <code>n−1</code> disks onto it.</li>
+<li>Never put a larger disk on a smaller one. Moves:
+<code>2ⁿ − 1</code>.</li>
+<li><a href="https://www.youtube.com/watch?v=rf6uf3jNjbo">Watch the
+tutorial’s Hanoi visualization</a> — external YouTube video; internet
+required.</li>
+</ul>
+<p><strong>Next:</strong> <a
+href="#lab-10-checking-bsts-and-avl-trees">AVL height</a> combines
+recursive child results.</p>
+<h2 id="lab-4-a-linked-list-inside-an-array">Lab 4: a linked list inside
+an array</h2>
+<p><strong>Sources:</strong> <a
+href="../tut/lab4-listOnArray.pdf">lab4-listOnArray.pdf</a>, pages 3–17;
+<a href="../tut/ListOnArray.java">ListOnArray.java</a>.</p>
+<p><strong>Idea:</strong> an array index acts like a pointer to the next
+node.</p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data[0]</code></td>
+<td>Active-list head index</td>
+</tr>
+<tr>
+<td><code>data[127]</code></td>
+<td>Free-list head index</td>
+</tr>
+<tr>
+<td><code>data[i]</code></td>
+<td>Value in node <code>i</code></td>
+</tr>
+<tr>
+<td><code>data[i+1]</code></td>
+<td>Next node index; <code>0</code> means none</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>63 usable nodes. A <strong>value</strong> may also be 0: only a zero
+<strong>link</strong> means “end”.</li>
+<li>Insert first: take one free node → link it before the active
+head.</li>
+<li>Remove first: unlink the head → return that node to the free
+list.</li>
+<li>Both front operations are O(1). Finding the last node takes
+O(n).</li>
+<li>Reverse by saving the next link, then turning each active link
+around.</li>
+<li>Empty removal and full insertion throw
+<code>IllegalStateException</code> in the skeleton.</li>
+</ul>
+<p><strong>Rule:</strong> each node belongs to exactly one chain: active
+<strong>or</strong> free.</p>
+<p><strong>Next:</strong> <a
+href="#lab-5-sentinel-and-circular-doubly-linked-lists">doubly linked
+lists</a> use two directions.</p>
+<h2 id="lab-5-sentinel-and-circular-doubly-linked-lists">Lab 5: sentinel
+and circular doubly linked lists</h2>
+<p><strong>Sources:</strong> <a
+href="../tut/lab5dark.pdf">lab5dark.pdf</a>, pages 2–9; <a
+href="../tut/DListWithSentinels.java">DListWithSentinels.java</a>; <a
+href="../tut/CDList.java">CDList.java</a>.</p>
+<h3 id="sentinels">Sentinels</h3>
+<ul>
+<li>A sentinel is a dummy boundary node, not an item.</li>
+<li>Empty: <code>head ⇄ tail</code>.</li>
+<li>Insert 12: <code>head ⇄ 12 ⇄ tail</code>.</li>
+<li>Delete 12: join its previous and next neighbors in both
+directions.</li>
+</ul>
+<p><strong>Java fragment:</strong> insert node <code>x</code> between
+neighbors <code>a</code> and <code>b</code>.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x<span class="op">.</span><span class="fu">previous</span> <span class="op">=</span> a<span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>x<span class="op">.</span><span class="fu">next</span> <span class="op">=</span> b<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>a<span class="op">.</span><span class="fu">next</span> <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>b<span class="op">.</span><span class="fu">previous</span> <span class="op">=</span> x<span class="op">;</span></span></code></pre></div>
+<h3 id="circular-list">Circular list</h3>
+<p><code>12 ⇄ 99 ⇄ 37 ⇄ back to 12</code></p>
+<ul>
+<li><code>head.previous</code> is the last node; its <code>next</code>
+leads back to <code>head</code>.</li>
+<li>Empty: <code>head == null</code>. A single node points to itself in
+both directions.</li>
+<li>Stop traversal on returning to <code>head</code>, not at
+<code>null</code>.</li>
+<li>The slides also allow a sentinel-based circle; that has different
+empty rules.</li>
+</ul>
+<p><strong>Next:</strong> <a
+href="#lab-4-a-linked-list-inside-an-array">array lists</a> also require
+correct links.</p>
+<h2 id="lab-6-median-of-two-sorted-arrays">Lab 6: median of two sorted
+arrays</h2>
+<p><strong>Source:</strong> <a href="../tut/Tutorial%206.pdf">Tutorial
+6.pdf</a>, pages 2–21.</p>
+<p><strong>Goal:</strong> find the middle value without merging the
+arrays.</p>
+<h3 id="choose-the-cuts">Choose the cuts</h3>
+<ul>
+<li><code>n</code>, <code>m</code> = array lengths;
+<code>k = floor((n + m + 1)/2)</code>.</li>
+<li>Take <code>x</code> values from A and <code>k − x</code> values from
+B.</li>
+<li><code>l1</code>, <code>l2</code> = last values left of each cut;
+<code>r1</code>, <code>r2</code> = first values right of each cut.</li>
+<li>Legal <code>x</code>: <code>max(0, k − m)</code> to
+<code>min(n, k)</code>.</li>
+<li>Missing left/right boundary: use conceptual
+<code>−∞</code>/<code>+∞</code>.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l1 &gt; r2</code></td>
+<td>Too many from A → move A’s cut left.</td>
+</tr>
+<tr>
+<td><code>l2 &gt; r1</code></td>
+<td>Too few from A → move A’s cut right.</td>
+</tr>
+<tr>
+<td><code>l1 ≤ r2</code> and <code>l2 ≤ r1</code></td>
+<td>Valid cut: all left values ≤ all right values.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="read-the-answer">Read the answer</h3>
+<ul>
+<li>Odd total: median = <code>max(l1, l2)</code>.</li>
+<li>Even total: median =
+<code>(max(l1,l2) + min(r1,r2)) / 2</code>.</li>
+<li>Tutorial example: left maximum 7, right minimum 8 → median
+<strong>7.5</strong>.</li>
+<li>Boundary example: <code>[]</code> and <code>[1,3,5]</code> →
+<strong>3</strong>. Two empty arrays have no median.</li>
+<li>Duplicates are allowed. Use <code>≤</code>, not
+<code>&lt;</code>.</li>
+<li>Search the shorter array: O(log(min(n,m) + 1)), excluding input
+validation.</li>
+</ul>
+<p><strong>Next:</strong> <a
+href="#lab-3-recursion-binary-search-gcd-and-hanoi">ordinary binary
+search</a> searches for a value; this searches for a cut.</p>
+<h2 id="lab-7-bottom-up-merge-sort">Lab 7: bottom-up merge sort</h2>
+<p><strong>Source:</strong> <a
+href="../tut/Lab7_Bottom_up_Mergesort.pdf">Lab7_Bottom_up_Mergesort.pdf</a>,
+pages 2–27.</p>
+<p><strong>Run</strong> = a contiguous sorted part. One value is already
+a run.</p>
+<p><code>width 1 → width 2 → width 4 → …</code> until the whole array is
+sorted.</p>
+<h3 id="merge-two-runs">Merge two runs</h3>
+<p><code>[2, 7] + [3, 6] → [2, 3, 6, 7]</code></p>
+<ol type="1">
+<li>Compare the two front values; copy the smaller one to
+<code>temp</code>.</li>
+<li>Move that run’s read pointer; repeat.</li>
+<li>Copy the remaining values, then copy <code>temp</code> back.</li>
+<li>On equal keys, take the left first to keep the merge stable.</li>
+</ol>
+<p><strong>Java:</strong> tutorial loop structure; <code>merge</code>
+writes to <code>temp</code> and copies back.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> n <span class="op">=</span> a<span class="op">.</span><span class="fu">length</span><span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span><span class="op">[]</span> temp <span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">[</span>n<span class="op">];</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> width <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> width <span class="op">&lt;</span> n<span class="op">;</span> width <span class="op">*=</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> left <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> left <span class="op">&lt;</span> n <span class="op">-</span> width<span class="op">;</span> left <span class="op">+=</span> <span class="dv">2</span> <span class="op">*</span> width<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> mid <span class="op">=</span> left <span class="op">+</span> width<span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> right <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span><span class="op">(</span>left <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> width<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">merge</span><span class="op">(</span>a<span class="op">,</span> temp<span class="op">,</span> left<span class="op">,</span> mid<span class="op">,</span> right<span class="op">);</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li>Ranges are <code>[left, mid)</code> and <code>[mid, right)</code>:
+the right end is excluded.</li>
+<li><code>min</code> handles a short tail. An unpaired run stays where
+it is.</li>
+<li>Each pass joins sorted runs → the next runs are sorted.</li>
+<li>Θ(n) work per pass × Θ(log n) passes = <strong>Θ(n log n)</strong>
+time; buffer = <strong>Θ(n)</strong> space.</li>
+<li>Empty or one-value array: no merge.</li>
+</ul>
+<p><strong>Next:</strong> <a href="#lab-11-heaps-and-heap-sort">heap
+sort</a> sorts in place instead.</p>
+<h2 id="lab-9-binary-search-trees">Lab 9: binary search trees</h2>
+<p><strong>Source:</strong> <a
+href="../tut/lab9-searchtree-1.pdf">lab9-searchtree-1.pdf</a>, pages
+2–11.</p>
+<p><strong>BST rule:</strong> every key in the left subtree ≤ node &lt;
+every key in the right subtree.</p>
+<ul>
+<li>This tutorial places duplicates on the left.</li>
+<li>Search: equal → found; smaller → left; larger → right; null →
+absent.</li>
+<li>Insert: follow the comparisons to a null link. Equal keys go
+left.</li>
+<li>Inorder: <strong>left → node → right</strong>. Output is
+nondecreasing.</li>
+</ul>
+<p><strong>Tutorial example:</strong> find 199:
+<code>214 → 83 → 115 → 199</code>.</p>
+<p><strong>Missing key:</strong> 336 follows
+<code>214 → 562 → 398 → null</code>; insert it as 398’s left child.</p>
+<p><strong>Cost:</strong> O(h + 1), where <code>h</code> is height in
+edges. A chain can take O(n).</p>
+<p><strong>Next:</strong> <a
+href="#lab-10-checking-bsts-and-avl-trees">AVL checks</a> also require
+balance.</p>
+<h2 id="lab-10-checking-bsts-and-avl-trees">Lab 10: checking BSTs and
+AVL trees</h2>
+<p><strong>Source:</strong> <a
+href="../tut/lab10-avltree.pdf">lab10-avltree.pdf</a>, pages 2–11.</p>
+<p><strong>Assumptions:</strong> distinct <code>int</code> keys; finite
+tree without cycles or shared nodes.</p>
+<h3 id="height">Height</h3>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th style="text-align: right;">Height</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty</td>
+<td style="text-align: right;">−1</td>
+</tr>
+<tr>
+<td>One node</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chain of four nodes</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Java:</strong> use the tutorial’s edge-counting
+convention.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> <span class="fu">height</span><span class="op">(</span><span class="bu">Node</span> node<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>node <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span><span class="op">(</span><span class="fu">height</span><span class="op">(</span>node<span class="op">.</span><span class="fu">leftChild</span><span class="op">),</span> <span class="fu">height</span><span class="op">(</span>node<span class="op">.</span><span class="fu">rightChild</span><span class="op">));</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="bst-and-avl-checks">BST and AVL checks</h3>
+<ul>
+<li><strong>BST:</strong> pass strict lower and upper bounds down to
+every descendant.</li>
+<li>Checking only parents and children misses ancestor violations.</li>
+<li>Use <code>long</code> bounds or absent bounds so extreme
+<code>int</code> keys remain valid.</li>
+<li><strong>AVL:</strong> a BST whose child heights differ by at most 1
+at <strong>every</strong> node.</li>
+<li>Postorder: obtain child heights → reject imbalance → return current
+height.</li>
+<li>Empty tree is valid. <code>10 → 5 → 2</code> is a BST but not AVL:
+<code>|1 − (−1)| = 2</code>.</li>
+<li>Both checks can take O(n). Recomputing heights at every node of a
+chain can take Θ(n²).</li>
+</ul>
+<p><strong>Important:</strong> <a href="#lab-9-binary-search-trees">Lab
+9</a> allows duplicates on the left; this lab assumes distinct keys.</p>
+<h2 id="lab-11-heaps-and-heap-sort">Lab 11: heaps and heap sort</h2>
+<p><strong>Source:</strong> <a
+href="../tut/lab11-heapsort.pdf">lab11-heapsort.pdf</a>, pages 2–40.</p>
+<p><strong>Max-heap:</strong> complete tree; each parent ≥ its children.
+The root is a maximum.</p>
+<h3 id="array-indices">Array indices</h3>
+<table>
+<thead>
+<tr>
+<th>For zero-based index <code>i</code></th>
+<th>Index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left child</td>
+<td><code>2i + 1</code></td>
+</tr>
+<tr>
+<td>Right child</td>
+<td><code>2i + 2</code></td>
+</tr>
+<tr>
+<td>Parent, if <code>i &gt; 0</code></td>
+<td><code>floor((i − 1)/2)</code></td>
+</tr>
+</tbody>
+</table>
+<p>A child exists only when its index is less than heap size
+<code>n</code>.</p>
+<p><strong>Slide correction:</strong> no left child if
+<code>2i + 1 ≥ n</code>. PDF page 2’s “no child” inequality is off by
+one.</p>
+<h3 id="operations">Operations</h3>
+<ol type="1">
+<li><strong>Insert:</strong> append → swap upward while larger than
+parent.</li>
+<li><strong>Remove maximum:</strong> move last value to root → shrink →
+swap downward with larger child.</li>
+<li><strong>Heap sort:</strong> swap root to the end → shrink heap →
+repair → repeat.</li>
+</ol>
+<p><code>[4,2,3,1] → [3,2,1 | 4] → [2,1 | 3,4] → [1 | 2,3,4]</code></p>
+<p>The bar separates the active heap from its sorted suffix. A one-item
+heap needs no repair.</p>
+<ul>
+<li>Insert/remove: O(log n) worst case.</li>
+<li>Build by repeated insertion: O(n log n) worst case; bottom-up build:
+O(n).</li>
+<li>Heap sort: O(n log n) worst case; O(1) auxiliary space for iterative
+repair.</li>
+<li>Unlike <a href="#lab-7-bottom-up-merge-sort">merge sort</a>, it is
+generally unstable.</li>
+</ul>
+    </main>
+  </div>
+</body>
+</html>

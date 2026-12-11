@@ -1,0 +1,2213 @@
+<!doctype html>
+<!-- Generated from notes.md. Regenerate with: pandoc notes.md -f markdown -t html5 --template=notes-template.html -o notes.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course notes · COMP2011</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span>COMP2011 <small>Data Structures Lab</small></span></a>
+    <a class="notes-link" href="./index.html">Back to lab</a>
+  </header>
+  <main class="notes-page">
+    <article class="notes-content">
+<h1 id="comp2011-data-structures-learning-and-revision-notes">COMP2011
+Data Structures: learning and revision notes</h1>
+<p>These notes explain the main ideas in the supplied lecture PDFs and
+selected Java files. Examples in these notes are new teaching examples,
+not necessarily examples from the slides. The interactive <a
+href="./index.html">study lab</a> provides step-by-step traces for
+selected topics. Its Java snippets are illustrations; the browser
+executes a separate JavaScript trace, not Java.</p>
+<p>For detailed explanations of every supplied tutorial, see the
+formatted <a href="./tutorials.html">tutorial study guide</a>. The
+editable <a href="./tutorials.md">tutorial notes source</a> includes
+source locations, worked examples and boundary cases.</p>
+<h2 id="source-map-and-limitations">Source map and limitations</h2>
+<p>The supplied folder contains 12 files named <code>lec*.pdf</code>:
+lessons 1–7, two overlapping sorting PDFs, trees, heaps, applications,
+and hashing. There is <strong>no separately named lecture 8
+PDF</strong>. The tree PDF is named <code>lec9-trees-1.pdf</code>, while
+later slides call the tree material “Lecture 8”; use the topic and
+filename rather than assuming a numbering scheme. The two sorting PDFs
+overlap substantially, so they are treated as one topic, not two
+unrelated lessons.</p>
+<p>The study lab accepts up to 20 input values, each from -999 to 999.
+Its hash example still has 11 slots: if a twelfth distinct key cannot
+fit, the trace reports that the table is full and stops.</p>
+<p>PDF text was extracted locally for a slide-topic inventory. These
+notes are a topic-level synthesis, not a slide-by-slide transcription.
+Diagrams and equations may not survive extraction; consult the originals
+for exact lecture examples, figures and notation. Not every Java file or
+every slide has been individually audited, and this document does not
+claim exhaustive coverage. The laboratory illustrates selected methods
+and does not cover every example or algorithm in the PDFs.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Main source</th>
+<th>Related code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction and basic sorting</td>
+<td><a href="../lec1-introduction.pdf">lec1-introduction.pdf</a></td>
+<td><a href="../code/Warmup.java">Warmup.java</a></td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td><a href="../lec2.pdf">lec2.pdf</a></td>
+<td><a href="../code/Analysis.java">Analysis.java</a></td>
+</tr>
+<tr>
+<td>Search, arrays and stacks</td>
+<td><a href="../lec3-stacks-1.pdf">lec3-stacks-1.pdf</a></td>
+<td><a href="../code/StacksHomework.java">StacksHomework.java</a></td>
+</tr>
+<tr>
+<td>Queues and singly linked lists</td>
+<td><a href="../lec4-queues-1.pdf">lec4-queues-1.pdf</a></td>
+<td><a
+href="../code/lec4/comp2011/lec4/MyQueue.java">MyQueue.java</a></td>
+</tr>
+<tr>
+<td>Doubly linked lists and recursion</td>
+<td><a href="../lec5-lists.pdf">lec5-lists.pdf</a></td>
+<td><a
+href="../code/lec6/comp2011/lec5/Recursion.java">Recursion.java</a></td>
+</tr>
+<tr>
+<td>Divide and conquer</td>
+<td><a href="../lec6-techniques-2.pdf">lec6-techniques-2.pdf</a></td>
+<td><a
+href="../code/A6/DivideAndConquer.java">DivideAndConquer.java</a></td>
+</tr>
+<tr>
+<td>Merge sort, quicksort and stability</td>
+<td><a href="../lec7-sorting-1.pdf">lec7-sorting-1.pdf</a>, <a
+href="../lec7-sorting-2.pdf">lec7-sorting-2.pdf</a></td>
+<td><a
+href="../code/lec7/comp2011/lec7/Mergesort.java">Mergesort.java</a>, <a
+href="../code/lec7/comp2011/lec7/Quicksort.java">Quicksort.java</a></td>
+</tr>
+<tr>
+<td>Trees and binary search trees</td>
+<td><a href="../lec9-trees-1.pdf">lec9-trees-1.pdf</a></td>
+<td><a href="../code/tree.java">tree.java</a>, <a
+href="../code/TreeAlgorithms.java">TreeAlgorithms.java</a></td>
+</tr>
+<tr>
+<td>Binary heaps and heap sort</td>
+<td><a href="../lec10-heaps-1.pdf">lec10-heaps-1.pdf</a>, <a
+href="../lecture10_binary_heaps_revised.pdf">lecture10_binary_heaps_revised.pdf</a></td>
+<td><a href="../code/lec10/comp2011/lec10/Heap.java">Heap.java</a>, <a
+href="../code/lec10/comp2011/lec10/HeapSort.java">HeapSort.java</a></td>
+</tr>
+<tr>
+<td>Heap applications</td>
+<td><a
+href="../lec11-applications-1.pdf">lec11-applications-1.pdf</a></td>
+<td><a href="../code/lec11.java">lec11.java</a></td>
+</tr>
+<tr>
+<td>Hashing</td>
+<td><a href="../lec12-hashing.pdf">lec12-hashing.pdf</a></td>
+<td><a href="../code/lec12.java">lec12.java</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>lec12.java</code> contains duplicate-removal exercises for
+already sorted data; it is not presented here as a hash-table
+implementation. The course folder also contains other exercises that
+have not all been individually audited. The expanded heap section
+additionally uses selected pages of the revised heaps PDF.</p>
+<h2 id="data-structures-algorithms-and-basic-sorting">1. Data
+structures, algorithms and basic sorting</h2>
+<p>A <strong>data structure</strong> organizes data; an
+<strong>algorithm</strong> is a precise sequence of steps that solves a
+problem. Choosing a representation affects which operations are cheap.
+An array makes indexed access easy, while a linked list makes relinking
+easy once you have the right node. Before choosing an algorithm, state
+its input, output, assumptions and edge cases.</p>
+<ul>
+<li>An <strong>array</strong> stores a fixed number of elements and
+supports indexed access in O(1); Java arrays use zero-based
+indices.</li>
+<li><strong>Bubble sort:</strong> compare neighbors and swap if out of
+order. After one pass, the largest remaining value reaches the end. With
+an early-stop flag, an already sorted array takes O(n); worst case
+O(n²). Swapping only when <code>&gt;</code> makes this version
+stable.</li>
+<li><strong>Selection sort:</strong> find the smallest unsorted value
+and swap it into the next position. It makes Θ(n²) comparisons even on
+sorted input. The usual distant-swap version is not stable.</li>
+<li><strong>Insertion sort:</strong> maintain a sorted prefix; move the
+next value left past larger values. Worst case O(n²), best case O(n). If
+equal keys are not moved past each other, it is stable.</li>
+</ul>
+<p><strong>Example:</strong> insertion sort on <code>[4, 2, 3]</code>:
+insert 2 into <code>[4]</code> to get <code>[2, 4, 3]</code>; insert 3
+between 2 and 4 to get <code>[2, 3, 4]</code>.</p>
+<p><strong>Recursive versions:</strong> bubble sort can perform one
+pass, then recurse on the shorter prefix; selection sort can place the
+minimum, then recurse on the remaining suffix. Recursive insertion sort
+first sorts a shorter prefix, then inserts the next value while calls
+return. These versions can use O(n) call-stack space. In heap sort,
+recursive <code>siftDown</code> repairs one subtree at a time and uses
+O(log n) stack space; its outer loops may remain iterative. Merge sort
+and quicksort already use recursion in the lab. See <a
+href="../lec5-lists.pdf">lecture 5</a> for recursive selection and
+exercises.</p>
+<h3 id="sorting-running-times">Sorting running times</h3>
+<p>These are for the implementations shown in the lab. Average cases
+assume uniformly random permutations of distinct values. Θ gives a tight
+growth rate.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sort</th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bubble, with early stop</td>
+<td>Θ(n)</td>
+<td>Θ(n²)</td>
+<td>Θ(n²)</td>
+<td>A sorted input stops after one pass.</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>Θ(n²)</td>
+<td>Θ(n²)</td>
+<td>Θ(n²)</td>
+<td>It scans each remaining suffix even when sorted.</td>
+</tr>
+<tr>
+<td>Insertion</td>
+<td>Θ(n)</td>
+<td>Θ(n²)</td>
+<td>Θ(n²)</td>
+<td>Sorted values need no swaps; reverse order needs many.</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+<td>Each level copies and merges the input.</td>
+</tr>
+<tr>
+<td>Quicksort, last-element pivot</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+<td>Θ(n²)</td>
+<td>Balanced partitions are best; sorted or all-equal inputs make
+unbalanced partitions here.</td>
+</tr>
+<tr>
+<td>Heap sort</td>
+<td>Θ(n)</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+<td>In this implementation, all equal values stop each sift immediately.
+Distinct random values give the stated average.</td>
+</tr>
+</tbody>
+</table>
+<p>Average-case bounds require a distribution. For resizable stacks and
+queues, amortized O(1) insertion describes the cost across a sequence,
+not a probability-based average; an individual resize may cost Θ(n).</p>
+<h3 id="what-inputs-cause-the-best-average-and-worst-cases">What inputs
+cause the best, average, and worst cases?</h3>
+<p>The examples use ascending order and the <strong>specific
+implementations in the table above</strong>. Let <code>n</code> be the
+array length. A <em>case</em> is a pattern of inputs, not merely a time
+bound. An average is calculated across a specified distribution of
+inputs: a single “mixed-up” array is only an illustration, not proof of
+an average. Here the average assumes all permutations of <code>n</code>
+distinct values are equally likely.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sort</th>
+<th>Best-case pattern</th>
+<th>Average-case model</th>
+<th>Worst-case pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bubble, with early stop</td>
+<td>Already sorted, e.g. <code>[1, 2, 3, 4]</code>: one pass without
+swaps, Θ(n).</td>
+<td>Random permutation of distinct values: Θ(n²).</td>
+<td>Reverse sorted, e.g. <code>[4, 3, 2, 1]</code>: many passes and
+swaps, Θ(n²).</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>Any input, e.g. <code>[1, 2, 3, 4]</code>: Θ(n²) comparisons.</td>
+<td>Random permutation: Θ(n²).</td>
+<td>Any input, e.g. <code>[4, 3, 2, 1]</code>: the same number of
+comparisons, Θ(n²).</td>
+</tr>
+<tr>
+<td>Insertion</td>
+<td>Already sorted, e.g. <code>[1, 2, 3, 4]</code>: no elements move
+left, Θ(n).</td>
+<td>Random permutation: Θ(n²).</td>
+<td>Reverse sorted, e.g. <code>[4, 3, 2, 1]</code>: each new item moves
+across the entire prefix, Θ(n²).</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>For total running time, all input orders take Θ(n log n);
+e.g. <code>[1, 2, 3, 4]</code>.</td>
+<td>Random permutation: Θ(n log n).</td>
+<td>For total running time, all input orders take Θ(n log n);
+e.g. <code>[4, 3, 2, 1]</code>.</td>
+</tr>
+<tr>
+<td>Last-pivot Lomuto quicksort</td>
+<td>Balanced or near-balanced partitions at every level: Θ(n log n).
+Example: <code>[1, 3, 2, 6, 7, 5, 4]</code>.</td>
+<td>Random permutation of distinct values: Θ(n log n) on average.</td>
+<td>Repeatedly extreme pivots, e.g. sorted, reverse-sorted, or all
+equal: Θ(n²).</td>
+</tr>
+<tr>
+<td>Lab heap sort</td>
+<td>All equal, e.g. <code>[5, 5, 5, 5]</code>: each sift stops
+immediately, Θ(n).</td>
+<td>Random permutation of distinct values: Θ(n log n) on average.</td>
+<td>Inputs causing many long downward repairs yield Θ(n log n); exact
+worst examples depend on the implementation and operation counted.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="why-the-cases-occur">Why the cases occur</h4>
+<ul>
+<li><strong>Bubble:</strong> on <code>[1, 2, 3, 4]</code>, the
+early-stop version compares the 3 neighboring pairs, makes no swaps, and
+stops. On <code>[4, 3, 2, 1]</code>, the shrinking passes make
+<code>3 + 2 + 1 = 6</code> value comparisons and 6 swaps. Without early
+stopping, sorted input would still take Θ(n²) comparisons.</li>
+<li><strong>Selection:</strong> a sorted array does <strong>not</strong>
+make this implementation stop early. For four items it always scans 3,
+then 2, then 1 remaining candidates: 6 value comparisons. Best and worst
+refer to that comparison count; the number of actual swaps can
+differ.</li>
+<li><strong>Insertion:</strong> <code>[1, 2, 3, 4]</code> performs 3
+value comparisons and 0 moves across earlier items. On
+<code>[4, 3, 2, 1]</code>, the successive insertions move across 1, 2,
+and 3 items, for 6 value comparisons and 6 shifts in the standard
+shift-based version. Nearly sorted inputs can be much faster than
+reverse-sorted ones.</li>
+<li><strong>Merge:</strong> the standard method divides and merges
+regardless of input order. For <code>[1, 2, 3, 4]</code>, the two
+length-2 merges use 1 comparison each and the final merge uses 2: 4
+value comparisons. For <code>[1, 3, 2, 4]</code>, the final merge uses
+3, so there are 5 total. Comparison counts can differ even though
+copying and merging take Θ(n log n) time for both. An optimized version
+that skips a merge when already ordered can behave differently.</li>
+<li><strong>Quicksort:</strong> for the balanced example, last pivot 4
+splits the other 6 values into 3 smaller and 3 larger; the following
+partitions are balanced too. If a pivot is always the smallest or
+largest, one side has <code>n - 1</code> elements and the other has
+none, producing quadratic work.</li>
+<li><strong>Heap sort:</strong> <code>[5, 5, 5, 5]</code> needs no
+downward swaps in the lab’s strict-<code>&gt;</code> sift, although the
+build and extraction loops still run. With
+<code>[7, 6, 5, 4, 3, 2, 1]</code>, the first extraction moves 1 to the
+root and it sifts down two levels; repeated long repairs are what permit
+O(n log n) worst-case work. This small example illustrates a costly
+repair; it alone does not establish a worst-case family.</li>
+</ul>
+<h4 id="worked-question-why-is-all-equal-quicksort-quadratic">Worked
+question: why is all-equal quicksort quadratic?</h4>
+<p>Use the lab’s <strong>last-element pivot</strong> and two-way Lomuto
+partition: compare each non-pivot item with the pivot and put values
+<code>&lt;= pivot</code> on its left. For <code>[5, 5, 5, 5]</code>, all
+three other values satisfy <code>&lt;= 5</code>. The pivot finishes at
+the last index, leaving a left subarray of 3 values and an empty right
+subarray. The next partitions have sizes 3, then 2.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Partition size</th>
+<th style="text-align: right;">Pivot comparisons</th>
+<th>Recursive sizes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td>3 and 0</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>2 and 0</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>1 and 0</td>
+</tr>
+</tbody>
+</table>
+<p>The total is <code>3 + 2 + 1 = 6</code> comparisons. In general it is
+<code>(n - 1) + (n - 2) + ... + 1 = n(n - 1)/2</code>, giving
+<strong>Θ(n²)</strong> time and O(n) stack depth for this recursive
+implementation. Choosing a random pivot alone does not help when all
+values are equal: every pivot has the same value. A three-way partition
+that groups all equal values is a different implementation and can avoid
+this problem.</p>
+<p><strong>Cantonese:</strong> 每個值都等於
+pivot，所以這個版本每次只排好一個位置，剩下 <code>n - 1</code>
+個繼續處理；比較次數加起來是 <code>n(n - 1)/2</code>。</p>
+<p><strong>Stability</strong> means equal-key records preserve their
+original relative order. It matters when, for example, records were
+already sorted by name and are then sorted by grade.</p>
+<h3 id="how-to-trace-basic-sorts">How to trace basic sorts</h3>
+<p>The examples below use ascending order. Write the array after each
+<strong>pass</strong> and mark the part that is already settled. A
+comparison is a test of two values; a swap moves values and is a
+different operation. Exact counts depend on the particular
+implementation.</p>
+<p><strong>Bubble sort — neighbors exchange places.</strong> Start with
+<code>[4, 2, 3, 1]</code>. Compare adjacent values from left to right,
+swapping only when the left is larger.</p>
+<table>
+<thead>
+<tr>
+<th>Pass</th>
+<th>Array after pass</th>
+<th>Settled at the right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>[2, 3, 1, 4]</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>[2, 1, 3, 4]</code></td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>[1, 2, 3, 4]</code></td>
+<td>2, 3, 4</td>
+</tr>
+</tbody>
+</table>
+<p>This version checks the shrinking unsorted prefix:
+<code>3 + 2 + 1 = 6</code> value comparisons and 5 swaps. The largest
+remaining value “bubbles” to the right each pass. For <code>n</code>
+elements, at most <code>(n - 1) + ... + 1 = n(n - 1)/2</code>
+comparisons. If a whole pass performs no swap, an early-stop
+implementation can stop; an already sorted array takes
+<code>n - 1</code> comparisons for <code>n &gt;= 2</code>.</p>
+<p><strong>Selection sort — choose the smallest remaining
+value.</strong> Start with <code>[4, 2, 3, 1]</code>. Find 1 among all
+four values and swap it with 4: <code>[1, 2, 3, 4]</code>. Then find the
+smallest of positions 1–3, then positions 2–3. The comparisons are
+<code>3 + 2 + 1 = 6</code>, even though the array was already sorted
+after the first pass. In general the usual version always makes
+<code>n(n - 1)/2</code> comparisons and at most <code>n - 1</code>
+swaps. It can be unstable: sorting <code>[2A, 2B, 1]</code> by key swaps
+1 with 2A, producing <code>[1, 2B, 2A]</code>.</p>
+<p><strong>Insertion sort — insert into the sorted prefix.</strong>
+Starting with <code>[4, 2, 3, 1]</code>, the prefix <code>[4]</code> is
+already sorted. Insert 2 to get <code>[2, 4, 3, 1]</code>; insert 3 to
+get <code>[2, 3, 4, 1]</code>; insert 1 to get
+<code>[1, 2, 3, 4]</code>. As with arranging playing cards, move larger
+entries right to make room. Shifting only entries <strong>strictly
+greater</strong> than the inserted key preserves the order of equals.
+Already sorted input needs Θ(n) time; reverse order needs Θ(n²).</p>
+<p>For the shift-based version of this insertion example, the
+element-comparison counts are 1 for inserting 2, 2 for inserting 3, and
+3 for inserting 1: <strong>6 total</strong>. It shifts 1, 1 and 3
+elements respectively: <strong>5 shifts</strong>. A loop’s failed
+index-bound test is not a comparison between input values. A different
+implementation can count operations differently.</p>
+<p><strong>When would you choose one?</strong> All three use O(1)
+auxiliary array space in ordinary iterative implementations. Insertion
+sort can work well when data is already nearly sorted; selection sort
+limits swaps but still scans all remaining items; bubble sort can stop
+early if a full pass swaps nothing. These are properties of the
+specified versions, not a universal performance ranking for every
+implementation.</p>
+<p><strong>Exam checklist:</strong> Is the question asking for
+comparisons, swaps, passes, the final array, or the array after a
+particular pass? State the precise loop and stopping rule before giving
+an exact count. Empty and one-element arrays require no sorting
+comparisons.</p>
+<h2 id="analysis-of-algorithms">2. Analysis of algorithms</h2>
+<p>We analyze how cost grows with input size <code>n</code>, rather than
+treating one measured run as the whole story. Count a relevant primitive
+operation, such as comparisons, and specify whether you discuss best,
+worst or expected cost. Big-O ignores fixed constants and lower-order
+terms; it does not mean every algorithm with that bound takes identical
+time.</p>
+<ul>
+<li><code>O(f(n))</code> is an asymptotic upper bound;
+<code>Ω(f(n))</code> is a lower bound; <code>Θ(f(n))</code> is a tight
+bound.</li>
+<li>Common growth classes: <code>O(1)</code>, <code>O(log n)</code>,
+<code>O(n)</code>, <code>O(n log n)</code>, <code>O(n²)</code>,
+<code>O(2ⁿ)</code>.</li>
+<li>A loop running <code>n</code> times is O(n); two nested loops each
+running up to <code>n</code> times are O(n²). Bounds must be derived
+from the actual loop.</li>
+<li>Halving a problem repeatedly gives O(log n) levels. The course
+convention in the slides uses base 2 for an omitted logarithm base.</li>
+<li>The cost of <code>1 + 2 + … + (n - 1)</code> is Θ(n²), not
+Θ(n).</li>
+<li>Space includes auxiliary arrays and the call stack. “In-place” does
+not automatically mean recursive stack usage is O(1).</li>
+</ul>
+<p><strong>Example:</strong> a worst-case linear search checks
+<code>n</code> entries, so its time is Θ(n). Binary search checks O(log
+n) entries only when the array is sorted and random indexing is
+available.</p>
+<h3 id="from-code-to-a-running-time">From code to a running time</h3>
+<ol type="1">
+<li>Define <code>n</code>: array length, number of nodes, or another
+input measure.</li>
+<li>Select the operation to count, and determine how many times it
+runs.</li>
+<li>If the count depends on input order, specify best, worst, or an
+average under a stated input distribution.</li>
+<li>Simplify the exact expression to a growth class, then consider extra
+space separately.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Code pattern</th>
+<th style="text-align: right;">Number of body executions</th>
+<th>Tight time if body is Θ(1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for (i = 0; i &lt; n; i++)</code></td>
+<td style="text-align: right;"><code>n</code></td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>Two consecutive <code>n</code>-iteration loops</td>
+<td style="text-align: right;"><code>2n</code></td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>Nested loops, both <code>n</code> iterations</td>
+<td style="text-align: right;"><code>n²</code></td>
+<td>Θ(n²)</td>
+</tr>
+<tr>
+<td>For each <code>i = 0..n-1</code>, do <code>i</code> steps</td>
+<td style="text-align: right;"><code>n(n - 1)/2</code></td>
+<td>Θ(n²)</td>
+</tr>
+<tr>
+<td>Repeatedly halve a positive size until 1</td>
+<td style="text-align: right;"><code>floor(log₂ n)</code> halvings</td>
+<td>Θ(log n) for <code>n &gt;= 2</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked question:</strong> A nested loop does <code>i</code>
+comparisons for each <code>i</code> from 0 to 4. How many comparisons?
+<code>0 + 1 + 2 + 3 + 4 = 10</code>. For general <code>n</code>, the
+count is <code>n(n - 1)/2</code>, hence Θ(n²). Counting only the outer
+loop would miss the changing inner loop.</p>
+<h3 id="upper-bound-lower-bound-and-tight-bound">Upper bound, lower
+bound and tight bound</h3>
+<p>For sufficiently large <code>n</code>, <code>O(f(n))</code> bounds
+growth from above, <code>Ω(f(n))</code> from below, and
+<code>Θ(f(n))</code> from both sides, allowing positive constant
+factors. For example <code>3n² + 2n + 1</code> is Θ(n²), and therefore
+also O(n²) and O(n³); O(n³) is correct but less informative. A
+worst-case O(n²) claim is not the same as saying every input requires
+Θ(n²).</p>
+<p><strong>Best/worst/average:</strong> for linear search in a nonempty
+array, the first item matching gives 1 value comparison; a missing
+target gives <code>n</code>; an average requires a distribution of
+target positions and misses. If every index is equally likely and the
+target is guaranteed present, the mean is <code>(n + 1)/2</code>
+comparisons.</p>
+<p><strong>Space:</strong> an iterative scan uses O(1) extra variables.
+A recursive call chain of depth <code>n</code> can use O(n) stack space
+even when no new array is created. Input and output storage should be
+distinguished from <strong>auxiliary</strong> space. For dynamic arrays,
+occasional resizing is expensive, but a sequence of appends can have
+O(1) amortized cost per append.</p>
+<h3 id="worked-growth-questions">Worked growth questions</h3>
+<p><strong>Doubling loop:</strong> start <code>i = 1</code>, execute a
+constant-time body while <code>i &lt; 16</code>, and double
+<code>i</code> after each iteration. The body sees
+<code>1, 2, 4, 8</code>: 4 executions. For positive <code>n</code>, the
+count is <code>ceil(log₂ n)</code> when <code>n &gt; 1</code>; growth is
+O(log n). The number of iterations is not <code>n</code> because
+<code>i</code> grows multiplicatively.</p>
+<p><strong>Combination:</strong> if one loop performs <code>n²</code>
+operations and a later loop performs <code>100n</code>, add their costs:
+<code>n² + 100n = Θ(n²)</code>. If the <code>n</code>-step loop is
+instead <em>inside</em> the <code>n²</code>-step loop, multiply to get
+Θ(n³), assuming all iterations run and each body costs Θ(1).</p>
+<p><strong>Recurrence example:</strong> for power-of-two <code>n</code>,
+if <code>T(n) = T(n/2) + 1</code> and <code>T(1) = 0</code>, there is
+one unit of work at each halving. With <code>n = 8</code>,
+<code>T(8) = T(4) + 1 = T(2) + 2 = T(1) + 3 = 3</code>. For two
+half-size calls plus linear combine work, as in merge sort, the
+recurrence and answer are different:
+<code>T(n) = 2T(n/2) + Θ(n) = Θ(n log n)</code>.</p>
+<p><strong>Cantonese:</strong> <code>Θ(n²)</code>
+代表增長級別，不是說每次剛好做 <code>n²</code>
+次；要答實際次數就要逐個數迴圈。</p>
+<h2 id="searching-arrays-and-stacks">3. Searching, arrays and
+stacks</h2>
+<p>Searching finds an item with a desired <strong>key</strong>. Linear
+search checks entries one at a time; it needs no order. Binary search
+works on sorted, indexable data. It compares with the middle and removes
+an impossible half. Track inclusive bounds consistently: with
+<code>lo &lt;= hi</code>, update to <code>mid + 1</code> or
+<code>mid - 1</code> to avoid getting stuck.</p>
+<p><strong>Binary-search example:</strong> search 8 in
+<code>[1, 3, 5, 8, 9]</code>. Check 5, discard the left portion; check
+8, and return its index 3. When duplicates exist, ordinary binary search
+may find any matching index; finding the first occurrence needs modified
+bounds.</p>
+<p>A <strong>stack</strong> is last-in, first-out (LIFO):
+<code>push</code> adds to the top, <code>pop</code> removes it, and
+<code>peek</code> reads it without removal. Empty-stack behavior depends
+on the implementation.</p>
+<ul>
+<li>For Java <code>Stack</code>, <code>pop()</code> and
+<code>peek()</code> throw <code>EmptyStackException</code> when empty. A
+fixed-size stack must handle overflow; a resizable one can grow.</li>
+<li>Example: push 4, then 7; <code>peek()</code> returns 7 without
+changing <code>[4, 7]</code>; <code>pop()</code> returns 7 and leaves
+<code>[4]</code>.</li>
+<li>Bracket matching: push opening brackets. When a closing bracket
+appears, it must match the top; reject an unmatched close or any
+leftover openings.</li>
+<li>Postfix example <code>3 2 - 1 -</code>: push 3 and 2, pop right
+operand 2 then left operand 3, compute 1; then compute
+<code>1 - 1 = 0</code>. Operand order matters for subtraction and
+division.</li>
+<li>Java object variables hold references. Assigning a reference does
+not copy the referenced object.</li>
+<li>Generic collections avoid hard-coding one element type; Java
+generics use reference types rather than primitive types directly.</li>
+</ul>
+<h3 id="search-traces-and-cost">Search traces and cost</h3>
+<p><strong>Linear search:</strong> inspect entries from left to right
+until the target is found or the array ends. Searching 8 in
+<code>[4, 2, 8, 1]</code> checks 4, 2, then 8: 3 value comparisons and
+index 2. A missing target needs 4 comparisons. No sorted order is
+required. Best time O(1), worst Θ(n), extra space O(1).</p>
+<p><strong>Binary search:</strong> the input must be sorted in the
+comparison order. On <code>[1, 3, 5, 8, 9]</code>, search for 7 using
+inclusive bounds:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><code>lo</code></th>
+<th style="text-align: right;"><code>hi</code></th>
+<th style="text-align: right;"><code>mid</code></th>
+<th style="text-align: right;">Compared value</th>
+<th>Next bounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td>3–4</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td>3–2, empty</td>
+</tr>
+</tbody>
+</table>
+<p>The target is absent after 2 middle-value probes. When
+<code>lo &gt; hi</code>, stop; the empty array starts in that state.
+Each probe removes roughly half the candidates, giving O(log n)
+worst-case time and O(1) space for the iterative version. The precise
+number of Java relational tests depends on whether equality and ordering
+are checked separately: do not automatically equate one probe with one
+language-level comparison.</p>
+<h3 id="stack-operations-and-applications">Stack operations and
+applications</h3>
+<p>Treat the right side as the top: starting empty,
+<code>push(3)</code>, <code>push(8)</code>, <code>peek()</code>,
+<code>pop()</code> gives <code>[3, 8]</code>, returns 8 without removal,
+then returns 8 and leaves <code>[3]</code>. For an array or linked stack
+with a top reference, push, pop and peek are O(1), except an individual
+resizing operation can be Θ(n).</p>
+<p><strong>Bracket trace:</strong> scan <code>{[()]}</code>. Push
+<code>{</code>, <code>[</code>, <code>(</code>; on <code>)</code> pop
+<code>(</code>; on <code>]</code> pop <code>[</code>; on <code>}</code>
+pop <code>{</code>. Accept because the stack is empty at the end. Reject
+immediately if a closing symbol has no matching top; reject leftover
+openings at the end. Merely counting opening and closing brackets does
+not detect <code>([)]</code>.</p>
+<p><strong>Postfix trace:</strong> evaluate <code>8 3 - 2 *</code>. Push
+8, push 3; <code>-</code> pops right operand 3 and left operand 8,
+pushes 5; push 2; <code>*</code> pops 2 and 5, pushes 10. A valid
+expression finishes with exactly one value. A missing operand or extra
+values is invalid; subtraction and division require the correct operand
+order.</p>
+<h3 id="array-and-search-question-patterns">Array and search question
+patterns</h3>
+<p>An array of length <code>n</code> has valid Java indices
+<code>0</code> through <code>n - 1</code>. Access by a valid index is
+O(1). Inserting into a fixed-size array requires spare capacity or a new
+array; inserting at index <code>i</code> while preserving order shifts
+the existing suffix. Removing index <code>i</code> similarly shifts
+later items, so a worst-case insertion or removal is O(n). These costs
+are separate from the cost of finding <code>i</code>.</p>
+<p>For iterative binary search using the inclusive lower-middle
+convention, a nonempty array of length <code>n</code> needs at most
+<code>floor(log₂ n) + 1</code> <strong>middle probes</strong> in the
+worst case. For <code>n = 7</code>, that is 3 probes; for
+<code>n = 8</code>, it is 4. A probe can involve more than one
+relational test in a particular code listing. To find the first
+occurrence among duplicates, keep searching left after finding a match
+instead of immediately returning it.</p>
+<p><strong>Common mistake:</strong> binary search on
+<code>[4, 1, 8, 3]</code> cannot safely discard half, because the values
+are not sorted. Sorting first has a cost and can change indices; do not
+silently include or ignore that step.</p>
+<p><strong>Cantonese:</strong> stack
+像一疊碟：最後放上去的，最先拿走。排隊的 queue 則相反。</p>
+<h2 id="queues-and-singly-linked-lists">4. Queues and singly linked
+lists</h2>
+<p>A <strong>queue</strong> is first-in, first-out (FIFO): enqueue at
+the back and dequeue at the front. A circular array reuses freed
+positions: advance an index with <code>(index + 1) % capacity</code>. An
+implementation must distinguish empty from full, for example with a
+separate size counter. Java’s <code>%</code> can be negative for a
+negative left operand; use <code>Math.floorMod</code> when needed.</p>
+<ul>
+<li>Java <code>offer(value)</code> adds at the back and may return
+<code>false</code> for a full bounded queue; <code>poll()</code> removes
+the front or returns <code>null</code> if empty; <code>peek()</code>
+reads the front or returns <code>null</code> without removing it. Unlike
+<code>poll</code>, <code>remove()</code> throws when empty. These
+examples use an unbounded queue and do not insert null values.</li>
+</ul>
+<p><strong>Example:</strong> enqueue 7, 3, 8; dequeue returns 7 and
+leaves 3, 8. This differs from a stack, where pop returns 8.</p>
+<p>A singly linked node holds a value and a <code>next</code> reference.
+Starting from <code>head</code>, follow <code>next</code> until
+<code>null</code>. Finding the <code>i</code>th node is O(i), unlike an
+array index.</p>
+<ul>
+<li>Insert after a known node: first set
+<code>new.next = current.next</code>; then set
+<code>current.next = new</code>. Reversing this order can lose the old
+successor.</li>
+<li>Insert at index 0 by updating <code>head</code>; insert at
+<code>size</code> by linking from <code>tail</code> and updating
+<code>tail</code>. At a middle index, find the predecessor before
+relinking. With a maintained tail, insertion at the end can be O(1); the
+study lab’s index-based example traverses from the head.</li>
+<li>Remove at the front by advancing <code>head</code>; remove in the
+middle by bypassing the node; remove at the end by making its
+predecessor the new <code>tail</code>. Removing the only node sets both
+<code>head</code> and <code>tail</code> to <code>null</code>. Finding a
+predecessor in a singly linked list takes O(n).</li>
+<li>Reverse iteratively using <code>prev</code>, <code>cur</code> and
+<code>next</code>: save <code>cur.next</code>, point
+<code>cur.next</code> to <code>prev</code>, then advance. Finally set
+<code>head = prev</code> and make the old head the new tail. Empty and
+single-node lists remain valid. Time O(n), auxiliary space O(1).</li>
+<li>A doubly linked list also stores <code>prev</code>. When inserting
+or removing, repair both neighboring links. When reversing, exchange
+each node’s <code>next</code> and <code>prev</code>, and exchange head
+and tail. A known-node removal is O(1), but finding a node by index
+remains O(n).</li>
+<li>Insert at the head by setting <code>new.next = head</code>, then
+<code>head = new</code>.</li>
+<li>If maintaining a tail, handle an empty list and deletion of the last
+node; update both head and tail as appropriate.</li>
+<li>A <strong>priority queue</strong> removes an item of highest (or
+lowest) priority, not necessarily the earliest arrival. Its tie behavior
+depends on implementation.</li>
+</ul>
+<h3 id="circular-queue-wrapping-without-moving-all-elements">Circular
+queue: wrapping without moving all elements</h3>
+<p>For one implementation, let <code>front</code> be the index of the
+first item and <code>size</code> the number stored; capacity
+<code>m</code> must be positive. The next insertion index is
+<code>(front + size) % m</code>. After removal, set
+<code>front = (front + 1) % m</code> and decrease <code>size</code>.
+Empty means <code>size == 0</code>; full means <code>size == m</code>.
+Other queue implementations can use different conventions, so identify
+the one given in a question.</p>
+<p><strong>Trace, capacity 4:</strong> start
+<code>front = 0, size = 0</code>. Enqueue A, B, C into indices 0, 1, 2.
+Dequeue A: <code>front = 1, size = 2</code>. Enqueue D at index 3, then
+E at <code>(1 + 3) % 4 = 0</code>. Physical array slots now hold E, B,
+C, D, but queue order is <strong>B, C, D, E</strong>. The next enqueue
+must report full or resize; it must not overwrite B.</p>
+<p>Enqueue and dequeue are O(1) with a fixed circular array or linked
+queue with a tail pointer. A resizing array has occasional Θ(n) copies;
+its enqueue can still be O(1) amortized.</p>
+<h3 id="linked-list-pointer-trace">Linked-list pointer trace</h3>
+<p>Insert node X between A and B in <code>A -&gt; B -&gt; null</code>:
+first <code>X.next = A.next</code>, giving X a reference to B; then
+<code>A.next = X</code>, giving
+<code>A -&gt; X -&gt; B -&gt; null</code>. If <code>A.next = X</code> is
+done first without saving B, the old link may be lost.</p>
+<p>Remove X when its predecessor A is known:
+<code>A.next = X.next</code>. If X was the tail, update tail to A. If
+removing the head, update <code>head</code>; when the last node is
+removed, both head and tail become null. In a singly linked list,
+finding an unknown predecessor can require Θ(n) traversal even though
+the actual relinking is O(1).</p>
+<p><strong>Reverse trace:</strong> for
+<code>1 -&gt; 2 -&gt; 3 -&gt; null</code>, maintain
+<code>prev = null</code>, <code>cur = 1</code>. Save
+<code>next = cur.next</code>, set <code>cur.next = prev</code>, then
+advance <code>prev = cur; cur = next</code>. Repeat: after three
+iterations, <code>prev</code> is the new head of
+<code>3 -&gt; 2 -&gt; 1 -&gt; null</code>. Save <code>next</code>
+<strong>before</strong> changing the link. Θ(n) time, O(1) auxiliary
+space.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer with stated representation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert at head of a singly linked list</td>
+<td>O(1): link new node to old head, then change head.</td>
+</tr>
+<tr>
+<td>Insert at tail with a maintained tail pointer</td>
+<td>O(1): link old tail to the new node; update tail. Handle the empty
+list.</td>
+</tr>
+<tr>
+<td>Delete tail in a singly linked list</td>
+<td>O(n) worst case: find the predecessor, even if tail is known.</td>
+</tr>
+<tr>
+<td>Delete a known middle node when its predecessor is known</td>
+<td>O(1) relinking, excluding how the predecessor was found.</td>
+</tr>
+<tr>
+<td>Read index <code>i</code></td>
+<td>O(i + 1) from head; O(n) worst case.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked queue question:</strong> using a linked queue with
+head and tail, enqueue 4, enqueue 7, dequeue twice. The return values
+are 4 then 7, and both head and tail must be null. Dequeuing again must
+follow the chosen empty-queue behavior; it cannot return a removed
+value.</p>
+<p><strong>Exam checklist:</strong> draw every arrow, mark head and
+tail, and handle empty, one-node, first-node and last-node cases. An
+array index is O(1), but finding index <code>i</code> in a linked list
+takes O(i + 1) from the head.</p>
+<h2 id="doubly-linked-lists-and-recursion">5. Doubly linked lists and
+recursion</h2>
+<p>Each doubly linked node has both <code>prev</code> and
+<code>next</code>. This permits movement in both directions and deletion
+of a known node without searching for its predecessor. The extra
+references consume space and create more links to maintain. Check the
+first node, last node, empty list, and one-node list separately unless
+sentinel nodes simplify the boundaries.</p>
+<p>In a <strong>circular doubly linked list</strong>, the last node’s
+<code>next</code> points to the first, and the first node’s
+<code>prev</code> points to the last. For a one-node list both
+references point to that node. With no sentinel, an empty list has a
+null head. A traversal must stop when it returns to the head rather than
+waiting for null. The lab demonstrates traversal; the lecture also shows
+sentinel-based variants.</p>
+<p><strong>Recursion</strong> means a method calls itself on a smaller
+problem. A correct recursive design needs:</p>
+<ol type="1">
+<li>A base case that stops without another recursive call.</li>
+<li>A recursive case that makes progress toward the base case.</li>
+<li>A way to combine the returned result, if needed.</li>
+</ol>
+<p>Example: Euclid’s algorithm uses
+<code>gcd(a, b) = gcd(b, a % b)</code> until <code>b == 0</code>, when
+the answer is <code>a</code> (for nonnegative inputs, excluding the
+undefined <code>gcd(0, 0)</code> convention). Each call waits on the
+call stack. Deep recursion can exhaust stack space.</p>
+<p>For Towers of Hanoi, moving <code>n</code> disks requires
+<code>T(n) = 2T(n-1) + 1</code> moves, with <code>T(0) = 0</code>; hence
+<code>2ⁿ - 1</code>. The larger disk cannot be moved until the smaller
+ones are moved away.</p>
+<h3 id="doubly-linked-and-circular-lists">Doubly linked and circular
+lists</h3>
+<p>Each node has both <code>prev</code> and <code>next</code>. For
+<code>A &lt;-&gt; B &lt;-&gt; C</code>, to remove a known middle node B,
+set <code>A.next = C</code> and <code>C.prev = A</code>. With explicit
+head and tail, update them when B is first or last. A circular list has
+<code>tail.next = head</code> and <code>head.prev = tail</code>; it has
+no null end in a nonempty list. A sentinel-based design uses an extra
+node, so follow the specific representation in the question.</p>
+<p>For a known node, local insertion or deletion is O(1); finding a
+value or index still takes O(n). Extra backward references use O(n)
+total storage. When traversing a nonempty circular list, stop upon
+returning to the starting node, not on <code>null</code>.</p>
+<h3 id="how-to-trace-recursion">How to trace recursion</h3>
+<p>Each call has its own parameters and local variables. A call pauses
+while a smaller call is running; results return in the reverse order.
+For <code>sum(n) = n + sum(n - 1)</code> with
+<code>sum(0) = 0</code>:</p>
+<pre class="text"><code>sum(3) -&gt; 3 + sum(2) -&gt; 3 + 2 + sum(1) -&gt; 3 + 2 + 1 + sum(0)
+       -&gt; 3 + 2 + 1 + 0 = 6</code></pre>
+<p>The base case is essential: <code>sum(0)</code> stops. For
+nonnegative <code>n</code>, there are <code>n + 1</code> calls, Θ(n)
+time and Θ(n) stack space. A recursion with <em>two</em> calls is not
+automatically Θ(n): inspect its whole call tree and any repeated
+subproblems.</p>
+<p><strong>Euclid example:</strong>
+<code>gcd(48, 18) = gcd(18, 12) = gcd(12, 6) = gcd(6, 0) = 6</code>. At
+each step, the remainder is smaller than the positive divisor. For
+nonnegative inputs with at least one positive value, the algorithm
+terminates in O(log max(a, b)) arithmetic steps under a constant-time
+arithmetic model.</p>
+<p><strong>Hanoi example:</strong> to move 3 disks, first move the top
+2, then move the largest, then move the 2 again. The count is
+<code>T(3) = 2T(2) + 1 = 2 × 3 + 1 = 7</code>. General
+<code>T(n) = 2ⁿ - 1</code> counts moves, not the number of disks;
+recursion depth is O(n).</p>
+<h3 id="count-calls-separately-from-stack-depth">Count calls separately
+from stack depth</h3>
+<p>For <code>sum(3)</code> above, the calls are <code>sum(3)</code>,
+<code>sum(2)</code>, <code>sum(1)</code>, <code>sum(0)</code>: 4 calls,
+with at most 4 active at once. In Hanoi, two recursive calls occur
+sequentially. The total work grows exponentially, but the longest chain
+only reduces <code>n</code> by 1 at each step, so stack depth remains
+O(n).</p>
+<p>For Hanoi, expand the recurrence once more:
+<code>T(n) = 2(2T(n-2) + 1) + 1 = 4T(n-2) + 3</code>. Substituting
+<code>T(0) = 0</code> eventually gives <code>2ⁿ - 1</code>; for
+<code>n = 4</code> the answer is 15 moves. Do not count only the largest
+disk’s move and forget the two smaller subproblems.</p>
+<p><strong>Pointer question:</strong> in a circular list with one node X
+and no sentinel, <code>X.next = X</code> and <code>X.prev = X</code>;
+neither points to null. Removing X must instead set the list’s head and
+tail to null under the no-sentinel convention.</p>
+<p><strong>Exam checklist:</strong> state base case and progress, draw
+calls in order, then trace returns in reverse order. Distinguish the
+total number of calls from the maximum stack depth.</p>
+<h2 id="divide-and-conquer">6. Divide and conquer</h2>
+<p>Divide and conquer solves a problem by breaking it into smaller
+problems, solving those problems, and combining their answers. A
+<strong>base case</strong> is small enough to solve directly. Some
+algorithms solve both halves; peak finding needs only one. To answer a
+question, identify how many subproblems remain, their sizes, and the
+work outside the recursive calls. This section follows <a
+href="../lec6-techniques-2.pdf">Lecture 6</a>, slides 9–37; the
+numerical examples below are teaching examples.</p>
+<h3 id="first-comparisons-versus-running-time">First: comparisons versus
+running time</h3>
+<p>Let <code>n</code> be the number of input elements. An
+<strong>element comparison</strong> compares two input values, for
+example <code>a[i] &lt; a[j]</code>. Do not count <code>i &lt; n</code>,
+array indexing, assignments, or a loop test when a question asks only
+for element comparisons. Those other operations still contribute to
+<strong>running time</strong>.</p>
+<p><code>C(n)</code> below is a count of element comparisons;
+<code>T(n)</code> is total running time under the usual assumption that
+each basic operation, including comparing two values, takes constant
+time. An exact count such as <code>9</code> answers “how many
+comparisons for seven values?”; <code>Θ(n)</code> describes growth as
+<code>n</code> increases. Algorithms with different exact counts can
+both be Θ(n).</p>
+<p><strong>Cantonese:</strong>
+比較次數只數「兩個資料值」的比較；執行時間還包括迴圈、索引和指派。</p>
+<h3 id="finding-a-peak-discard-one-half">Finding a peak: discard one
+half</h3>
+<p>A <strong>peak</strong> is at least as large as each existing
+neighbor. An endpoint has only one neighbor; a single element is a peak.
+A peak is not necessarily the global maximum. For example, in
+<code>[1, 3, 2, 4, 5]</code>, both 3 and 5 are peaks.</p>
+<p>For a nonempty array, keep an inclusive interval
+<code>[low, high]</code> and repeat while
+<code>low &lt; high</code>:</p>
+<ol type="1">
+<li>Set <code>mid = low + (high - low) / 2</code>, using integer
+division.</li>
+<li>Compare <code>a[mid]</code> with <code>a[mid + 1]</code>. If the
+right value is larger, set <code>low = mid + 1</code>; otherwise set
+<code>high = mid</code>.</li>
+<li>When <code>low == high</code>, return that index. For an empty
+array, return <code>-1</code>.</li>
+</ol>
+<p>The chosen half contains a peak of the original array: moving toward
+a larger neighbor eventually reaches a peak or an endpoint; in the other
+case the left side also contains a peak. Equal values are allowed. The
+array does <strong>not</strong> need to be sorted.</p>
+<p><strong>Trace:</strong> <code>[1, 3, 2, 4, 5]</code>, indices 0–4:
+compare 2 with 4, so keep indices 3–4. Compare 4 with 5, so keep index
+4. Return 4, whose value is 5. This run uses <strong>2 element
+comparisons</strong>; the algorithm was not required to find the global
+maximum.</p>
+<p>Each comparison leaves at most <code>ceil(n/2)</code> candidates.
+Thus the worst-case recurrence is
+<code>C(n) &lt;= C(ceil(n/2)) + 1</code>, with <code>C(1) = 0</code>,
+giving at most <code>ceil(log₂ n)</code> comparisons for
+<code>n &gt;= 1</code>. The loop takes O(log n) time and O(1) extra
+space. The lecture’s linear scan takes at most <code>n - 1</code>
+element comparisons and O(n) time. For one element both methods use zero
+element comparisons; the empty case has no peak.</p>
+<h3 id="finding-one-maximum-solve-both-halves">Finding one maximum:
+solve both halves</h3>
+<p>For a nonempty array, split into two nonempty parts, find a maximum
+in each part, then compare the two winners. A one-element part needs no
+comparison. Let the part sizes be <code>p</code> and <code>q</code>,
+where <code>p + q = n</code>:</p>
+<pre class="text"><code>C(1) = 0
+C(p + q) = C(p) + C(q) + 1
+           = (p - 1) + (q - 1) + 1 = n - 1</code></pre>
+<p>For example, seven values require exactly <strong>6</strong> element
+comparisons. A direct scan also uses <code>n - 1</code>. On arbitrary
+distinct values, every non-maximum must lose at least one comparison,
+and each comparison has only one loser, so fewer cannot always suffice.
+This lower bound assumes no special prior knowledge about the values.
+Balanced recursive maximum takes Θ(n) time and O(log n) call-stack
+space; a simple iterative scan takes Θ(n) time and O(1) extra space.</p>
+<h3 id="finding-both-maximum-and-minimum-pairing">Finding both maximum
+and minimum: pairing</h3>
+<p>The key saving: one comparison inside a pair tells us
+<strong>both</strong> which value might improve the maximum and which
+might improve the minimum. The smaller value cannot be greater than its
+pair’s larger value, and the larger value cannot be less than its pair’s
+smaller value. Ties can be assigned consistently to either side.</p>
+<p><strong>Method:</strong></p>
+<ul>
+<li><strong>Odd <code>n</code>:</strong> initialize both
+<code>min</code> and <code>max</code> to the one unpaired value, without
+a comparison. For each remaining pair, compare the two values, compare
+the smaller with <code>min</code>, and compare the larger with
+<code>max</code>: <strong>3 comparisons per pair</strong>.</li>
+<li><strong>Even <code>n</code>:</strong> compare the first pair once to
+initialize <code>min</code> and <code>max</code>; process each remaining
+pair using 3 comparisons.</li>
+<li><strong>Empty array:</strong> neither answer exists; the lecture
+exercise asks you to state a convention. For example, return
+<code>[-1, -1]</code> for indices. With one value, both indices are 0
+and no element comparison is needed.</li>
+</ul>
+<h4 id="worked-question-seven-values">Worked question: seven values</h4>
+<p><strong>How many element comparisons find both the maximum and
+minimum of seven values by pairing?</strong></p>
+<p>Use the teaching example <code>[10, 20, 15, 2, 23, 90, 45]</code>.
+Start with the unpaired 10, so <code>min = max = 10</code>. There are
+<code>(7 - 1) / 2 = 3</code> pairs.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Compare within pair</th>
+<th>Compare smaller with current min</th>
+<th>Compare larger with current max</th>
+<th>New min, max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20, 15</td>
+<td>20 vs 15</td>
+<td>15 vs 10</td>
+<td>20 vs 10</td>
+<td>10, 20</td>
+</tr>
+<tr>
+<td>2, 23</td>
+<td>2 vs 23</td>
+<td>2 vs 10</td>
+<td>23 vs 20</td>
+<td>2, 23</td>
+</tr>
+<tr>
+<td>90, 45</td>
+<td>90 vs 45</td>
+<td>45 vs 2</td>
+<td>90 vs 23</td>
+<td>2, 90</td>
+</tr>
+</tbody>
+</table>
+<p>Each row uses 3 comparisons, so the answer is <strong>3 × 3 = 9
+comparisons</strong>. The values themselves do not change the count for
+this method. Do not count setting the initial min and max as value
+comparisons.</p>
+<p><strong>Cantonese:</strong> 七個數先留下 1 個做初始最大、最小值；其餘
+6 個分成 3 對。每對比較 3 次，所以共 9 次。</p>
+<h4 id="formulas-and-exam-method">Formulas and exam method</h4>
+<p>For <code>n &gt;= 1</code>, with <code>ceil</code> meaning “round
+up”:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Input size</th>
+<th>Exact element comparisons using pairing</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Odd <code>n</code></td>
+<td><code>3(n - 1) / 2</code></td>
+<td>One unpaired initializer; <code>(n - 1) / 2</code> pairs, 3
+comparisons each.</td>
+</tr>
+<tr>
+<td>Even <code>n</code></td>
+<td><code>3n / 2 - 2</code></td>
+<td>First pair costs 1; each of the <code>n / 2 - 1</code> other pairs
+costs 3.</td>
+</tr>
+<tr>
+<td>Either</td>
+<td><code>ceil(3n / 2) - 2</code></td>
+<td>Same result, covering both cases for <code>n &gt;= 1</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>For seven, <code>ceil(3 × 7 / 2) - 2 = ceil(10.5) - 2 = 9</code>. For
+eight, <code>1 + 3 × 3 = 10</code>. For one, the formula gives 0. For
+zero, handle the empty case separately rather than applying the
+formula.</p>
+<p>Pairing takes Θ(n) time and O(1) extra space in the iterative method.
+Two independent scans use <code>2n - 2</code> comparisons for
+<code>n &gt;= 1</code>: 12 for seven. The lecture’s single scan that
+first compares the first pair and then tests every remaining value
+against both extremes uses <code>2n - 3</code> for
+<code>n &gt;= 2</code>: 11 for seven. Neither is the pairing count.</p>
+<p><strong>Exam checklist:</strong> identify odd or even <code>n</code>;
+account for initialization; count 3 per remaining pair; give the exact
+total and, if asked, Θ(n) time. Do not mistake <code>n - 1</code>, the
+count for only one extreme, for the count for both.</p>
+<h3
+id="recursive-maximum-and-minimum-do-not-assume-every-split-is-optimal">Recursive
+maximum and minimum: do not assume every split is optimal</h3>
+<p>The lecture’s recursive method returns both extremes from each part.
+A one-element base case costs 0 comparisons; a two-element base case
+costs 1. Combining two results costs 2: compare the two maxima and
+compare the two minima.</p>
+<p>For <code>n</code> a power of two and <code>n &gt;= 2</code>,
+<code>C(2) = 1</code>, <code>C(n) = 2C(n/2) + 2</code>, giving
+<code>C(n) = 3n/2 - 2</code> comparisons and Θ(n) time. For other sizes,
+the exact count depends on the splits. In particular, splitting 6 as 3 +
+3 costs <code>3 + 3 + 2 = 8</code>, while pairing first costs 7. So use
+the recurrence of the <strong>specified method</strong>; do not
+automatically apply the pairing formula to every recursive split.</p>
+<h3 id="second-largest-reuse-a-tournament">Second largest: reuse a
+tournament</h3>
+<p>Here “second largest” counts <strong>occurrences</strong>, including
+duplicates: <code>[9, 9, 6]</code> has second-largest value 9, at a
+different index from the selected maximum. This differs from the
+second-largest <em>distinct</em> value. The task requires at least two
+elements.</p>
+<p>Build a balanced tournament, recording each opponent that loses
+directly to the final winner. Finding the maximum takes exactly
+<code>n - 1</code> matches. The second-largest occurrence must be the
+largest of those direct opponents: anything losing to somebody else has
+that winner and the final winner ahead of it. With ties, use a
+consistent index-based tie rule to order occurrences.</p>
+<p><strong>Example with eight values:</strong> in a balanced tournament,
+suppose 49 directly defeats 34, 19, then 35. The maximum uses 7
+comparisons; finding the largest of its three direct opponents uses 2
+more. Thus the second largest is 35 and the total is <strong>9</strong>
+comparisons. The full eight values could be
+<code>[49, 34, 19, 1, 35, 12, 10, 1]</code>, paired in order.</p>
+<p>For a balanced tournament with <code>n &gt;= 2</code>, the winner has
+at most <code>ceil(log₂ n)</code> direct opponents, so the total is at
+most <code>n - 1 + ceil(log₂ n) - 1 = n + ceil(log₂ n) - 2</code>
+element comparisons. The actual count can be smaller if the winner
+receives a bye. Recording the tournament tree takes O(n) extra space;
+finding the two results takes Θ(n) time with constant-time comparisons.
+By contrast, finding a maximum and then scanning the other
+<code>n - 1</code> elements takes <code>2n - 3</code> comparisons.</p>
+<p><strong>Revision note:</strong> Lecture 6 was expanded with
+comparison counts, running times, and worked pairing and tournament
+examples.</p>
+<h2 id="merge-sort-partitioning-and-quicksort">7. Merge sort,
+partitioning and quicksort</h2>
+<p>Merge sort splits the array, sorts each half, and merges the sorted
+halves. Two pointers compare the next unused values. Copy the smaller
+value; on a tie, choosing the left value preserves stability. The
+standard array implementation takes Θ(n log n) time and O(n) auxiliary
+space. Bottom-up merge sort merges runs of size 1, 2, 4, and so on.</p>
+<p><strong>Example:</strong> merge <code>[2, 5]</code> and
+<code>[1, 4]</code>. Choose 1, then 2, then 4, then the remaining 5.
+Output: <code>[1, 2, 4, 5]</code>. Don’t forget leftover elements.</p>
+<p>Partitioning divides values by a condition. A threshold divides
+<strong>values</strong>, not necessarily equal-sized index ranges.
+Quicksort chooses a pivot, partitions, then recursively sorts both
+sides:</p>
+<ul>
+<li>Balanced partitions give Θ(n log n); repeatedly highly unbalanced
+partitions can give Θ(n²).</li>
+<li>The lab uses <strong>Lomuto</strong>, with the last element as pivot
+and <code>&lt;=</code> on the left. The provided <a
+href="../code/lec7/comp2011/lec7/Quicksort.java">Quicksort.java</a> also
+demonstrates an auxiliary-array version and Hoare partitioning. Their
+partition boundaries and pivot placement differ.</li>
+<li>Lomuto’s returned pivot index is in its final position. A Hoare
+split is a boundary and does <strong>not</strong> necessarily put the
+pivot there.</li>
+<li>In-place partitioning does not remove recursive stack cost. The
+usual in-place quicksort is not stable.</li>
+<li>Stability is a property of the concrete implementation and tie rule,
+not just an algorithm name.</li>
+</ul>
+<h3 id="merge-sort-follow-the-split-and-merge">Merge sort: follow the
+split and merge</h3>
+<p>Start with <code>[5, 2, 4, 1]</code>. Split into <code>[5, 2]</code>
+and <code>[4, 1]</code>; split again into single-element arrays. Merge
+<code>[5]</code> and <code>[2]</code> to get <code>[2, 5]</code>, and
+merge <code>[4]</code> and <code>[1]</code> to get <code>[1, 4]</code>.
+Finally merge:</p>
+<table>
+<thead>
+<tr>
+<th>Compare current heads</th>
+<th style="text-align: right;">Copy</th>
+<th>Output so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 and 1</td>
+<td style="text-align: right;">1</td>
+<td><code>[1]</code></td>
+</tr>
+<tr>
+<td>2 and 4</td>
+<td style="text-align: right;">2</td>
+<td><code>[1, 2]</code></td>
+</tr>
+<tr>
+<td>5 and 4</td>
+<td style="text-align: right;">4</td>
+<td><code>[1, 2, 4]</code></td>
+</tr>
+<tr>
+<td>Leftover 5</td>
+<td style="text-align: right;">5</td>
+<td><code>[1, 2, 4, 5]</code></td>
+</tr>
+</tbody>
+</table>
+<p>This final merge uses 3 value comparisons, not 4: copying a leftover
+does not compare two values. In general merging nonempty sorted runs of
+lengths <code>p</code> and <code>q</code> takes at most
+<code>p + q - 1</code> value comparisons and Θ(p + q) time including
+copying. For stable merging, take the left item first on equal keys.</p>
+<p>For <code>n</code> a power of 2, <code>T(n) = 2T(n/2) + Θ(n)</code>
+and <code>T(1) = Θ(1)</code>. There are <code>log₂ n</code> merge
+levels, each doing Θ(n) total work, giving Θ(n log n) time. Standard
+array merge sort uses O(n) auxiliary array space plus O(log n) recursion
+depth. For arbitrary <code>n</code>, the halves can differ in size by
+one and the same asymptotic bounds hold.</p>
+<h3 id="partition-and-quicksort">Partition and quicksort</h3>
+<p>Partition rearranges items around a <strong>pivot</strong>; it does
+not necessarily sort either side. For the lab’s Lomuto version use the
+last item as pivot, and move values <code>&lt;= pivot</code> to the
+left. With <code>[4, 1, 3, 2]</code>, pivot 2:</p>
+<ol type="1">
+<li>Compare 4 with 2: it stays in the greater-than region.</li>
+<li>Compare 1 with 2: swap it into the left region:
+<code>[1, 4, 3, 2]</code>.</li>
+<li>Compare 3 with 2: it stays in the greater-than region.</li>
+<li>Swap pivot 2 into the boundary: <code>[1, 2, 3, 4]</code>; pivot
+index is 1.</li>
+</ol>
+<p>This partition makes 3 pivot-value comparisons. The example happens
+to be fully sorted after partition, but that is not guaranteed. Recurse
+on indices before and after the pivot; do not include the pivot again.
+Other partition schemes use different boundaries and may produce a
+different array.</p>
+<p>Balanced splits give <code>T(n) = 2T(n/2) + Θ(n) = Θ(n log n)</code>.
+If the last-element pivot is always an extreme,
+<code>T(n) = T(n - 1) + Θ(n) = Θ(n²)</code>; a sorted array is a worst
+case for this particular pivot rule. Its partition uses O(1) extra array
+space, but the recursive stack uses O(log n) for balanced partitions and
+O(n) in the worst case.</p>
+<p><strong>Counting question:</strong> Lomuto partition of a subarray of
+length 7 compares each of the first 6 values to the last-value pivot
+once, so it makes 6 pivot comparisons. This is just <strong>one
+partition</strong>, not the total count for the complete quicksort. Add
+comparisons from every recursive partition to find the full count.</p>
+<p><strong>Stability check:</strong> label equal records
+<code>2A</code>, <code>2B</code>. A stable sort must leave A before B.
+Merge can be stable with left-first ties; a distant quicksort swap can
+reverse equal records. Do not decide stability by looking only at the
+numeric output.</p>
+<h2 id="trees-and-binary-search-trees">8–9. Trees and binary search
+trees</h2>
+<p>A tree is a connected hierarchy of nodes. The <strong>root</strong>
+has no parent; a <strong>leaf</strong> has no children. A node’s depth
+counts edges from the root, while height conventions can count edges or
+nodes; always state which convention you use. A binary tree has at most
+two children per node. A perfect tree has all levels full; a complete
+binary tree fills each level from left to right, except possibly the
+last.</p>
+<p>Depth-first traversals of a binary tree:</p>
+<ul>
+<li><strong>Preorder:</strong> node, left, right.</li>
+<li><strong>Inorder:</strong> left, node, right.</li>
+<li><strong>Postorder:</strong> left, right, node.</li>
+<li><strong>Level order:</strong> visit level by level using a
+queue.</li>
+</ul>
+<p>For root 4 with children 2 and 6, preorder is <code>4, 2, 6</code>;
+inorder is <code>2, 4, 6</code>; postorder is <code>2, 6, 4</code>. A
+tree’s inorder traversal is sorted <strong>only if</strong> the tree
+satisfies the binary-search-tree ordering property.</p>
+<p>A BST puts smaller keys in the left subtree and larger keys in the
+right subtree, under a distinct-key convention. Search and insert follow
+comparisons; cost is O(h), where <code>h</code> is tree height. A
+balanced tree has O(log n) height, while an unfavorable insertion order
+can produce O(n) height.</p>
+<p>Deletion: remove a leaf directly; replace a node with one child by
+that child; for two children, replace its key with its inorder successor
+(minimum in right subtree) or predecessor, then remove that replacement
+from its old location. Maintain all links. AVL trees use height balance
+and rotations; red-black trees use color rules to maintain logarithmic
+height. A heap is not a BST.</p>
+<p>For the lecture’s AVL convention, <strong>balance factor = right
+height − left height</strong>; every node must have a factor from −1 to
+1. Insertion can create LL, RR, LR, or RL imbalance. A single rotation
+repairs LL or RR; LR and RL require two rotations. For example, insert
+<code>3, 1, 2</code>: rotate left at <code>1</code>, then right at
+<code>3</code>, giving root <code>2</code> with children <code>1</code>
+and <code>3</code>. Rotations preserve the inorder order. The lab
+demonstrates insertion, not AVL deletion.</p>
+<p>Red-black trees are another self-balancing BST: the root and NIL
+leaves are black, red nodes have black children, and each path from a
+node to a descendant NIL leaf has the same number of black nodes. The
+lab explains these rules but does not simulate red-black updates.</p>
+<h3 id="tree-vocabulary-and-traversal">Tree vocabulary and
+traversal</h3>
+<p>Use the following teaching tree, where each line slopes down to
+children:</p>
+<pre class="text"><code>        8
+      /   \
+     3     10
+    / \    / \
+   1   6  9  14</code></pre>
+<p>The root is 8; its children are 3 and 10; the leaves are 1, 6, 9 and
+14. The depth of 6 is 2 edges. With height measured in edges, this
+tree’s height is 2, a leaf’s height is 0, and a convention is needed for
+an empty tree. At most <code>2^d</code> nodes can occur at depth
+<code>d</code>; a binary tree of edge-height <code>h</code> has at most
+<code>2^(h+1) - 1</code> nodes.</p>
+<p>Traversal means visiting each node once. Apply the same rule
+recursively inside each subtree:</p>
+<table>
+<thead>
+<tr>
+<th>Traversal</th>
+<th>Rule</th>
+<th>Order for the tree above</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preorder</td>
+<td>node, left, right</td>
+<td><code>8, 3, 1, 6, 10, 9, 14</code></td>
+</tr>
+<tr>
+<td>Inorder</td>
+<td>left, node, right</td>
+<td><code>1, 3, 6, 8, 9, 10, 14</code></td>
+</tr>
+<tr>
+<td>Postorder</td>
+<td>left, right, node</td>
+<td><code>1, 6, 3, 9, 14, 10, 8</code></td>
+</tr>
+<tr>
+<td>Level order</td>
+<td>each level, left to right</td>
+<td><code>8, 3, 10, 1, 6, 9, 14</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each traversal takes Θ(n) time because it visits all <code>n</code>
+nodes. A recursive depth-first traversal uses O(h + 1) stack space for
+edge-height <code>h</code>; level order uses a queue that may contain
+O(n) nodes. Inorder is sorted here because the example is a BST, not
+because every binary tree has sorted inorder.</p>
+<h3 id="bst-search-insertion-and-deletion">BST search, insertion and
+deletion</h3>
+<p>For distinct keys, <strong>every</strong> key in a node’s left
+subtree is smaller than the node, and every key in the right subtree is
+larger. This is stronger than checking only immediate children. Search
+for 6 above: compare with 8, go left to 3, then right to 6. To insert 5,
+follow <code>8 -&gt; 3 -&gt; 6</code>, then attach 5 as 6’s left
+child.</p>
+<p>Delete by cases:</p>
+<ol type="1">
+<li><strong>Leaf:</strong> delete 1 by changing its parent’s left link
+to null.</li>
+<li><strong>One child:</strong> link the parent to that child instead,
+including updating the root if needed.</li>
+<li><strong>Two children:</strong> replace the key with its inorder
+successor, the smallest key in its right subtree, then delete that
+successor from its original location. In the original example deleting 8
+replaces it with 9, then removes the original 9 from under 10. The
+predecessor, the maximum of the left subtree, is also a valid
+alternative.</li>
+</ol>
+<p>Search, insert, and delete follow paths of O(h + 1) nodes. Balanced
+height is O(log n); inserting already sorted keys into a plain BST can
+form a chain, making operations O(n). A complete tree is not necessarily
+a BST.</p>
+<p><strong>Successor question:</strong> the inorder successor of a node
+is the next node in inorder. If it has a right subtree, go right once
+and then as far left as possible. If it has no right subtree, move
+upward to the first ancestor whose left subtree contains the node; there
+may be no successor. In the example, successor(8) is 9; successor(14)
+does not exist.</p>
+<p><strong>Reconstruction question:</strong> with distinct keys,
+preorder <code>[2, 1, 3]</code> and inorder <code>[1, 2, 3]</code>
+identify root 2 from the first preorder item. In inorder, 1 lies left of
+2 and 3 lies right, so the tree has children 1 and 3. Repeat this
+partition on each subtree. Duplicate keys can make reconstruction
+ambiguous unless more information or a tie rule is supplied.</p>
+<h3 id="avl-rotations">AVL rotations</h3>
+<p>The lecture uses balance factor
+<code>height(right) - height(left)</code>. A valid AVL node has factor
+−1, 0 or +1. For insertion, find the first unbalanced ancestor and the
+direction of the extra height:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Example inserted in order</th>
+<th>Repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LL</td>
+<td><code>3, 2, 1</code></td>
+<td>Right rotation at 3</td>
+</tr>
+<tr>
+<td>RR</td>
+<td><code>1, 2, 3</code></td>
+<td>Left rotation at 1</td>
+</tr>
+<tr>
+<td>LR</td>
+<td><code>3, 1, 2</code></td>
+<td>Left at 1, then right at 3</td>
+</tr>
+<tr>
+<td>RL</td>
+<td><code>1, 3, 2</code></td>
+<td>Right at 3, then left at 1</td>
+</tr>
+</tbody>
+</table>
+<p>All four examples finish with 2 as root and children 1 and 3. A
+rotation changes links, not inorder key order. AVL search, insertion and
+deletion are O(log n) when balancing is maintained; the number and order
+of repairs in deletion can differ from insertion.</p>
+<p><strong>Cantonese:</strong> BST
+規則要看整棵左、右子樹，不只是看左右兩個直接子節點。</p>
+<h2 id="binary-heaps-and-heap-sort">10. Binary heaps and heap sort</h2>
+<p>A max-heap is a <strong>complete binary tree</strong> where every
+parent is at least as large as each child. The root is a maximum, but
+the rest is not generally sorted. In a zero-based array, parent of
+<code>i &gt; 0</code> is <code>(i - 1) / 2</code>, children are
+<code>2i + 1</code> and <code>2i + 2</code>, if those indices exist.</p>
+<ul>
+<li><strong>Insert:</strong> put the new item at the next array
+position, then sift it up while it is larger than its parent. O(log
+n).</li>
+<li><strong>Remove maximum:</strong> save the root, move the last item
+to the root, shrink the heap, then sift down by swapping with the larger
+child as needed. O(log n); peek is O(1).</li>
+<li><strong>Build heap:</strong> sift down internal nodes from the last
+parent to the root. Bottom-up heap construction is O(n), not O(n log
+n).</li>
+<li><strong>Heap sort:</strong> build a max-heap; swap root with the
+last unsorted entry; shrink the heap and sift down. O(n log n)
+worst-case time. The ordinary in-place array version is not stable.</li>
+</ul>
+<p>The explanations below follow the <a
+href="../lecture10_binary_heaps_revised.pdf">revised Lecture 10
+slides</a>, particularly PDF pages 12–14, 35–40, 48–61 and 110–119.
+Unless identified as a slide example, the numerical traces are teaching
+examples. A heap is useful for repeatedly taking the largest or smallest
+item, such as a priority queue.</p>
+<h3 id="what-are-max-heaps-and-min-heaps">What are max-heaps and
+min-heaps?</h3>
+<p>Think of a heap as a tree of numbers. A valid <strong>binary
+heap</strong> must obey <strong>both</strong> rules:</p>
+<ol type="1">
+<li><strong>Shape:</strong> it is a complete binary tree. Every level is
+full except possibly the last, and the last level is filled from left to
+right with no gaps.</li>
+<li><strong>Order:</strong> every parent is ordered relative to its
+immediate children. Which direction depends on the type.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Max-heap</th>
+<th>Min-heap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parent and child</td>
+<td>Parent <code>&gt;=</code> each existing child</td>
+<td>Parent <code>&lt;=</code> each existing child</td>
+</tr>
+<tr>
+<td>Root</td>
+<td>A largest value</td>
+<td>A smallest value</td>
+</tr>
+<tr>
+<td>Remove root</td>
+<td>Remove maximum</td>
+<td>Remove minimum</td>
+</tr>
+<tr>
+<td>Sift down</td>
+<td>Choose the larger child</td>
+<td>Choose the smaller child</td>
+</tr>
+</tbody>
+</table>
+<p>Equal values are allowed. A value is at least as large as
+<strong>all</strong> its descendants in a max-heap, because the
+parent-child rule also applies on every step down the path. In a
+min-heap the direction is reversed. The order rule says nothing about
+whether the left child is larger than the right child.</p>
+<pre class="text"><code>Max-heap:                   Min-heap:
+        9                           1
+      /   \                       /   \
+     7     8                     3     2
+    / \   /                     / \   /
+   2   5 3                     7   5 4
+Array: [9, 7, 8, 2, 5, 3]  Array: [1, 3, 2, 7, 5, 4]</code></pre>
+<p>In the max-heap, 9 is at least both 7 and 8; 7 is at least 2 and 5; 8
+is at least 3. In the min-heap, 1 is at most 3 and 2, and so on. Both
+trees are complete: 3 and 4 respectively are left children in the last
+level; there is no gap before them.</p>
+<p><strong>Heap is not a sorted array or a BST.</strong>
+<code>[9, 7, 8, 2, 5, 3]</code> is a valid max-heap although 7 is
+smaller than the next array value 8. It is not a BST: the right child 8
+is smaller than root 9. A max-heap gives its maximum at the root in
+O(1), but finding a minimum can require scanning the leaves, O(n) worst
+case. A min-heap has the opposite guarantee. Different valid heap
+layouts can contain the same values.</p>
+<p><strong>Cantonese:</strong> max-heap
+是「每個父節點都不小於子節點」；min-heap
+則相反。兩者都要滿足由左至右填滿的 complete tree 形狀。</p>
+<h3 id="shape-order-and-array-indices">Shape, order and array
+indices</h3>
+<p>The <strong>shape property</strong> says the tree is complete: levels
+are full except possibly the last, filled left to right. The
+<strong>max-heap property</strong> says each parent is at least as large
+as its children. Both are required; neither means that the entire array
+is sorted.</p>
+<p>For <code>[9, 7, 8, 2, 5, 3]</code>, index 0 is 9; its children are
+indices 1 and 2, values 7 and 8. The children of index 1 are indices 3
+and 4, values 2 and 5. The value 3 at index 5 is the left child of 8.
+For zero-based arrays, <code>left = 2i + 1</code>,
+<code>right = 2i + 2</code>, <code>parent = floor((i - 1)/2)</code> for
+<code>i &gt; 0</code>; ignore children beyond the heap size.</p>
+<h3 id="zero-based-heap-find-parents-children-and-leaves">Zero-based
+heap: find parents, children and leaves</h3>
+<p><strong>Zero-based</strong> means the root is at index 0, not index
+1. Store the complete tree in level order: read each level from left to
+right. Let <code>n</code> be the number of items in the <strong>active
+heap</strong>, which occupies indices <code>0</code> through
+<code>n - 1</code>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>What to find for index <code>i</code></th>
+<th>Formula</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left child</td>
+<td><code>2i + 1</code></td>
+<td>Exists only if <code>2i + 1 &lt; n</code>.</td>
+</tr>
+<tr>
+<td>Right child</td>
+<td><code>2i + 2</code></td>
+<td>Exists only if <code>2i + 2 &lt; n</code>.</td>
+</tr>
+<tr>
+<td>Parent</td>
+<td><code>floor((i - 1)/2)</code></td>
+<td>Only for <code>i &gt; 0</code>; the root has no parent.</td>
+</tr>
+<tr>
+<td>Leaf</td>
+<td>—</td>
+<td><code>i &gt;= floor(n/2)</code> for a valid index.</td>
+</tr>
+<tr>
+<td>Last internal node</td>
+<td><code>floor(n/2) - 1</code></td>
+<td>For <code>n &gt;= 2</code>; none exists for 0 or 1 items.</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>[9, 7, 8, 2, 5, 3]</code>, <code>n = 6</code>:</p>
+<pre class="text"><code>Index:       0  1  2  3  4  5
+Value:       9  7  8  2  5  3
+
+                9 (0)
+              /       \
+          7 (1)       8 (2)
+         /    \       /
+      2 (3)  5 (4)  3 (5)</code></pre>
+<p><strong>Worked index questions:</strong></p>
+<ul>
+<li>Children of index 1: <code>2(1) + 1 = 3</code> and
+<code>2(1) + 2 = 4</code>, so their values are 2 and 5.</li>
+<li>Parent of index 5: <code>floor((5 - 1)/2) = 2</code>, whose value is
+8.</li>
+<li>Index 2 has left child 5 but no right child:
+<code>2(2) + 2 = 6</code> is <strong>not less than</strong>
+<code>n = 6</code>.</li>
+<li>Leaves start at <code>floor(6/2) = 3</code>, so indices 3, 4 and 5
+are leaves. The last parent is index 2.</li>
+</ul>
+<p>Do not use the index formulas for a one-based heap without adjusting
+them. In Java, check <code>i &gt; 0</code> before calculating a parent:
+<code>(-1) / 2</code> evaluates to 0 due to integer division toward
+zero, but the root still has no parent. For heapsort, do not treat the
+sorted suffix as part of the active heap.</p>
+<p><strong>How to check an array:</strong> its level-order
+representation already has the complete shape. For each index
+<code>i</code> from 1 to <code>n - 1</code>, compare the value with its
+parent; for a max-heap reject if <code>a[i] &gt; a[(i - 1)/2]</code>,
+and reverse the inequality for a min-heap.
+<code>[9, 7, 8, 2, 5, 3]</code> passes the max-heap test.
+<code>[9, 7, 8, 2, 10, 3]</code> fails: index 4 contains 10, greater
+than its parent 7 at index 1. Checking takes O(n) time and O(1) extra
+space.</p>
+<h3 id="insert-and-remove-worked-traces">Insert and remove: worked
+traces</h3>
+<p><strong>Insert 10</strong> into <code>[9, 7, 8, 2, 5, 3]</code>:</p>
+<ol type="1">
+<li>Append 10 at index 6: <code>[9, 7, 8, 2, 5, 3, 10]</code>. Shape
+stays complete.</li>
+<li>Compare with parent 8 at index 2; swap:
+<code>[9, 7, 10, 2, 5, 3, 8]</code>.</li>
+<li>Compare with parent 9 at index 0; swap:
+<code>[10, 7, 9, 2, 5, 3, 8]</code>. Stop at root.</li>
+</ol>
+<p><strong>Remove maximum</strong> from the original
+<code>[9, 7, 8, 2, 5, 3]</code>: save 9, move last value 3 to the root
+and shrink to <code>[3, 7, 8, 2, 5]</code>. Compare its children 7 and
+8; swap with the larger child 8: <code>[8, 7, 3, 2, 5]</code>. Index 2
+has no child in the new heap. Choosing 7 instead would leave 8 above the
+wrong parent and violate heap order.</p>
+<p>Both operations follow a single root-to-leaf path, so worst-case time
+is O(log n); peek at the root is O(1). A loop needs O(1) auxiliary
+space, while recursive sift-down can use O(log n) call-stack space.</p>
+<h3 id="min-heap-operations-and-changing-a-key">Min-heap operations and
+changing a key</h3>
+<p>Use the <strong>same shape and indices</strong>, but reverse the
+comparisons. Start with <code>[1, 3, 2, 7, 5, 4]</code>.</p>
+<ul>
+<li><strong>Insert 0:</strong> append at index 6:
+<code>[1, 3, 2, 7, 5, 4, 0]</code>. Swap with parent 2 at index 2, then
+with parent 1 at index 0: <code>[0, 3, 1, 7, 5, 4, 2]</code>.</li>
+<li><strong>Remove minimum from the original:</strong> save 1; put the
+last item 4 at the root and shrink to <code>[4, 3, 2, 7, 5]</code>. The
+smaller child is 2, so swap to get <code>[2, 3, 4, 7, 5]</code>. Return
+1.</li>
+</ul>
+<p>For an existing <strong>max-heap</strong>, if a known item’s key
+increases, it may violate the relationship with its parent: sift it up.
+If its key decreases, it may violate the relationship with its children:
+sift it down. For a min-heap, increase can require down and decrease can
+require up. These repairs cost O(log n) when the item’s index is already
+known; locating an arbitrary value first can cost O(n).</p>
+<p><strong>Boundary cases:</strong> on an empty heap there is no root to
+remove or peek; the method must report that condition according to its
+interface. On a one-item heap, removal returns that item and leaves an
+empty heap; there is no child to sift against. A fixed-capacity heap
+also needs a full-capacity policy.</p>
+<h3 id="build-heap-and-heapsort">Build heap and heapsort</h3>
+<p>For <code>n &gt;= 2</code>, the last internal node is
+<code>floor((n - 2)/2)</code>. Sift each internal node down from there
+to the root. Bottom-up construction is O(n): most nodes are near the
+bottom and can move only a little, so charging every node the full
+height O(log n) is a loose upper bound.</p>
+<p><strong>Build example:</strong> starting with
+<code>[3, 1, 4, 2]</code>, the last parent is index 1. Sift 1 down
+against its child 2 to obtain <code>[3, 2, 4, 1]</code>. Then sift root
+3 against the larger child 4 to get <code>[4, 2, 3, 1]</code>. This is a
+valid max-heap even though the array is not fully sorted.</p>
+<h4 id="bottom-up-heap-construction-complete-worked-example">Bottom-up
+heap construction: complete worked example</h4>
+<p><strong>Question:</strong> build a max-heap from
+<code>[4, 10, 3, 5, 1, 2, 8]</code> using bottom-up construction. What
+is the array after each call to sift down?</p>
+<p>The array has <code>n = 7</code> items. Leaves start at
+<code>floor(7/2) = 3</code>: indices 3, 4, 5 and 6 are already one-node
+heaps. The last parent is <code>floor(7/2) - 1 = 2</code>. Process
+<strong>indices 2, 1, 0</strong>, not every value from left to
+right:</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Parent index</th>
+<th>Action</th>
+<th>Array after this sift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Start</td>
+<td>No repair yet</td>
+<td><code>[4, 10, 3, 5, 1, 2, 8]</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>3 has children 2 and 8; swap with 8.</td>
+<td><code>[4, 10, 8, 5, 1, 2, 3]</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>10 is already at least both 5 and 1; stop.</td>
+<td><code>[4, 10, 8, 5, 1, 2, 3]</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>Swap 4 with larger child 10; then swap 4 with larger child 5.</td>
+<td><code>[10, 5, 8, 4, 1, 2, 3]</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer:</strong> <code>[10, 5, 8, 4, 1, 2, 3]</code> is a
+valid max-heap. It is not the only possible valid arrangement, and it is
+not fully sorted. Using the lab’s sift that tests each existing child
+against the current largest, these sifts use 2 + 2 + 4 = <strong>8 value
+comparisons</strong>. Different sift code or a different tie rule can
+change exact counts.</p>
+<p>Why work upward? When processing an index, its child subtrees have
+already been repaired; the only potential violation is at that subtree’s
+root. Sifting that root down makes the entire subtree a heap. By the
+time index 0 is repaired, the whole array is a heap. A single sift-down
+assumes its child subtrees already satisfy heap order; calling it on the
+root of an arbitrary unrepaired array is not generally enough.</p>
+<p>The revised slides use this construction loop, where
+<code>down(a, i, n)</code> repairs the subtree within the active
+range:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> a<span class="op">.</span><span class="fu">length</span> <span class="op">/</span> <span class="dv">2</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">;</span> i<span class="op">--)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">down</span><span class="op">(</span>a<span class="op">,</span> i<span class="op">,</span> a<span class="op">.</span><span class="fu">length</span><span class="op">);</span></span></code></pre></div>
+<p>For an empty or one-item array, the initial index is <code>-1</code>,
+so the loop does nothing. The lab’s heap-sort trace uses bottom-up
+construction; the provided <a
+href="../code/lec10/comp2011/lec10/HeapSort.java">HeapSort.java</a>
+instead builds by repeated insertion and sifting up. Both can yield
+valid heaps, but their intermediate arrays and construction costs can
+differ.</p>
+<h4 id="why-bottom-up-build-is-θn-not-θn-log-n">Why bottom-up build is
+Θ(n), not Θ(n log n)</h4>
+<p>A single root sift can move O(log n) levels, but <strong>most nodes
+are close to the leaves</strong> and cannot move that far. The slides
+bound the number of nodes that can move down at least <code>h</code>
+levels by <code>floor(n / 2^h)</code>. Summing the possible downward
+steps over all <code>h &gt;= 1</code> gives less than
+<code>n/2 + n/4 + n/8 + ... &lt; n</code>. Each sift also has constant
+starting overhead, and there are O(n) calls. Therefore bottom-up
+construction takes <strong>Θ(n)</strong> time. This does not imply the
+complete heapsort is linear.</p>
+<p>By contrast, building a heap by inserting <code>n</code> items one at
+a time has O(n log n) worst-case construction time; each item may travel
+up a path. Both methods have a linear best case on all-equal input when
+comparisons stop on equality, but their construction methods are
+different.</p>
+<p>After building a max-heap, swap its root with the last heap element;
+the maximum is now at the end. Decrease heap size and sift the new root
+down. Repeat. The suffix is sorted and is <strong>outside</strong> the
+heap. Building costs O(n), and at most <code>n - 1</code> repairs cost
+O(log n) each, so worst-case time is O(n log n). The lab’s equal-key
+early-stopping implementation can have Θ(n) best-case time; ordinary
+in-place heapsort is unstable.</p>
+<h4 id="heapsort-keep-heap-and-sorted-suffix-separate">Heapsort: keep
+heap and sorted suffix separate</h4>
+<p>For the max-heap <code>[4, 2, 3, 1]</code>, use <code>|</code> to
+separate the active heap from the sorted suffix:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>After root/end swap and heap repair</th>
+<th style="text-align: right;">Heap size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td><code>[4, 2, 3, 1]</code></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Extract 4</td>
+<td><code>[3, 2, 1 | 4]</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Extract 3</td>
+<td><code>[2, 1 | 3, 4]</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Extract 2</td>
+<td><code>[1 | 2, 3, 4]</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>At each step, the left portion is a max-heap, the right portion is
+sorted, and every value on the left is no greater than any value on the
+right. The final result is <code>[1, 2, 3, 4]</code>. The last remaining
+value needs no extraction. This is <strong>in-place heapsort</strong>
+when the same array holds the heap and sorted suffix. Building a
+separate heap and repeatedly removing the maximum is a related
+heap-based sort but uses additional heap storage.</p>
+<p><strong>Stability example from the revised slides:</strong> let
+<code>2A</code> and <code>2B</code> have equal numeric keys but be
+distinguishable records. Start with max-heap <code>[2A, 2B, 1]</code>.
+Swap root and last: <code>[1, 2B | 2A]</code>; repair to
+<code>[2B, 1 | 2A]</code>; extract 2B: <code>[1 | 2B, 2A]</code>. The
+equal records have reversed order, so ordinary heapsort is not
+stable.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Worst-case time</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peek max/min</td>
+<td>O(1)</td>
+<td>Nonempty heap; extreme is at root.</td>
+</tr>
+<tr>
+<td>Insert</td>
+<td>O(log n)</td>
+<td>Sift up; a resizing array may occasionally copy.</td>
+</tr>
+<tr>
+<td>Remove root</td>
+<td>O(log n)</td>
+<td>Sift down; choose the appropriate child.</td>
+</tr>
+<tr>
+<td>Build bottom-up</td>
+<td>Θ(n)</td>
+<td>Sift internal nodes from last parent to root.</td>
+</tr>
+<tr>
+<td>Build by repeated insertion</td>
+<td>O(n log n)</td>
+<td>Worst case; different construction method.</td>
+</tr>
+<tr>
+<td>Heapsort</td>
+<td>O(n log n)</td>
+<td>Worst case; iterative repair uses O(1) auxiliary space.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exam checklist:</strong> write the current heap size,
+distinguish the heap from the sorted suffix, select the larger child for
+a max-heap, and use the index convention stated in the question.</p>
+<h2 id="heap-applications">11. Heap applications</h2>
+<p>A priority queue can be built with a heap when repeated access to an
+extreme value is needed. The Java standard <code>PriorityQueue</code> is
+a min-priority queue by default; a comparator can change its order.</p>
+<ul>
+<li><strong>Top k largest values:</strong> maintain a min-heap of at
+most <code>k</code> values. If the next value exceeds the minimum,
+replace that minimum. Time O(n log(k + 1)), with O(k) heap space for
+<code>1 &lt;= k &lt;= n</code>; decide how ties are handled.</li>
+<li><strong>Merge k sorted arrays:</strong> keep the next unconsumed
+item from each nonempty array in a min-heap. Remove the minimum and
+insert the next item from the same array. For <code>N</code> total
+items, heap work is O(N log(k + 1)), plus examining the inputs and
+initialization.</li>
+<li>Selection and sorting solve related but different problems. Sorting
+everything can be unnecessary when only a few extremes are
+required.</li>
+</ul>
+<h3 id="top-k-why-use-a-min-heap-for-the-largest-values">Top k: why use
+a min-heap for the largest values?</h3>
+<p>To keep the largest <code>k</code>, the easiest retained value to
+discard must be visible. A min-heap puts the <strong>smallest among the
+current winners</strong> at its root. If a new value is no larger, it
+cannot improve the chosen <code>k</code>; if larger, replace the root
+and repair the heap.</p>
+<p><strong>Example:</strong> retain the largest 3 of
+<code>[5, 1, 8, 3, 9, 2]</code>. After the first three, the min-heap
+contains <code>{1, 5, 8}</code> with root 1. Compare 3 to 1 and replace
+1: <code>{3, 5, 8}</code>. Compare 9 to 3 and replace 3:
+<code>{5, 8, 9}</code>. Compare 2 to 5; discard 2. Answer: 5, 8, 9; the
+heap’s internal array is not necessarily sorted.</p>
+<p>For <code>1 &lt;= k &lt;= n</code>, processing takes O(n log(k + 1))
+time and O(k) heap space, including the <code>k = 1</code> case. If
+output must be sorted, sorting the retained items adds up to O(k log k).
+For <code>k = 0</code>, return an empty result; define behavior for
+<code>k &gt; n</code> and ties according to the question.</p>
+<h3 id="merge-sorted-lists-with-a-min-heap">Merge sorted lists with a
+min-heap</h3>
+<p>For <code>[1, 4, 7]</code>, <code>[2, 5]</code>, and
+<code>[3, 6]</code>, put each first item in a min-heap with its list
+identity. Remove 1, output it, then insert 4 from the same list. Next
+remove 2 and insert 5; then 3 and insert 6. Continue until the heap is
+empty: <code>1, 2, 3, 4, 5, 6, 7</code>.</p>
+<p>The heap holds at most one current item per list, so its root is the
+smallest among all remaining items. Let <code>N</code> be the total
+number of items and <code>k</code> the number of input lists. Heap work
+is O(N log(k + 1)), plus examining the <code>k</code> lists and
+initialization; auxiliary heap space is O(k), excluding output. The
+<code>+ 1</code> formulation covers <code>k = 1</code> without
+suggesting zero work.</p>
+<h3 id="finding-the-kth-smallest-without-sorting-everything">Finding the
+kth smallest without sorting everything</h3>
+<p><strong>Quickselect</strong> partitions around a pivot as quicksort
+does, but continues only in the side containing the desired rank. With
+zero-based rank <code>r</code>, if pivot index is <code>q</code>, return
+it when <code>r == q</code>; otherwise continue left if
+<code>r &lt; q</code> or right if <code>r &gt; q</code>. The selection
+problem asks for a value or occurrence, not necessarily a sorted
+prefix.</p>
+<p>For <code>[7, 2, 5, 1, 4]</code>, the 3rd smallest has zero-based
+rank 2. If a partition places pivot 4 at index 2, the answer is 4
+without sorting either side. Good partitions give Θ(n) total work by
+<code>n + n/2 + n/4 + ...</code>; repeatedly extreme pivots can lead to
+Θ(n²). Average O(n) requires an appropriate randomized-pivot or
+input-distribution assumption.</p>
+<p>Using the lab’s last-pivot Lomuto rule on that example, partition
+produces <code>[2, 1, 4, 7, 5]</code>: 4 is at rank 2, so stop. In
+contrast, if the desired rank were 0, continue only in
+<code>[2, 1]</code>. If the question asks for the first 3 values
+<strong>sorted</strong>, finding rank 2 alone does not sort them.</p>
+<p><strong>Exam checklist:</strong> distinguish kth smallest from k
+largest items; specify whether ranks start at 0 or 1 and how duplicate
+occurrences count. A priority queue does not provide globally sorted
+iteration.</p>
+<h2 id="hashing">12. Hashing</h2>
+<p>A hash table maps a key to an array slot using a hash function.
+Different keys can map to the same slot: this is a
+<strong>collision</strong>, not necessarily an error. A good hash
+function spreads the keys; hashing does not promise collision-free or
+worst-case constant-time operations.</p>
+<p>Let <code>n</code> be the number of stored keys and <code>m</code>
+the number of slots. The <strong>load factor</strong> is
+<code>α = n / m</code>.</p>
+<ul>
+<li><strong>Separate chaining:</strong> each slot owns a list (or
+another collection) of keys. Multiple keys may share a slot; α can
+exceed 1.</li>
+<li><strong>Open addressing:</strong> keys occupy table slots. Linear
+probing tests consecutive slots, wrapping around. A table must retain a
+free slot or detect a full probe cycle.</li>
+<li>For deletion in open addressing, use a <strong>tombstone</strong>
+rather than treating the deleted slot as never used. Otherwise a search
+might stop before reaching a key displaced by a collision.</li>
+<li>Quadratic probing may not visit every slot, depending on the table
+size and probe rule. Double hashing uses a second hash to choose the
+step; the step and table size must permit the desired coverage.</li>
+<li>Under suitable hashing and load assumptions, lookup, insertion and
+deletion are expected O(1); worst case can be O(n). Resizing and
+rehashing have a cost.</li>
+</ul>
+<p><strong>Example:</strong> with 11 slots,
+<code>h(k) = k mod 11</code>, insert 7, 18, 29. All hash to 7. Linear
+probing places them at slots 7, 8, 9. To search 29, follow the same
+probe sequence. For negative Java keys,
+<code>Math.floorMod(k, 11)</code> produces a nonnegative slot.</p>
+<p><strong>Applications:</strong> membership and duplicates, counts with
+a map, grouping, and set disjointness. A hash set alone does not
+preserve input order unless the chosen implementation explicitly does
+so.</p>
+<h3 id="how-a-hash-table-finds-a-key">How a hash table finds a key</h3>
+<p>Think of the hash function as selecting a <strong>starting
+bucket</strong>, not proving a key is unique. For a table of
+<code>m</code> slots, <code>h(k)</code> must be a valid index in
+<code>0..m-1</code>. After finding the bucket or probe position, compare
+actual keys for equality: two different keys can share a hash. In Java,
+equal objects used as keys must have consistent <code>equals</code> and
+<code>hashCode</code>.</p>
+<p>With <code>m = 5</code> and <code>h(k) = k mod 5</code> for
+nonnegative integers, 7, 12 and 17 all start at slot 2. Their shared
+hash is a <strong>collision</strong>. The load factor
+<code>α = n/m</code> measures stored keys per slot: with 3 keys and 5
+slots, <code>α = 3/5 = 0.6</code>. In chaining α may exceed 1; in
+ordinary open addressing, at most one live key occupies each slot.</p>
+<h3 id="separate-chaining-versus-linear-probing">Separate chaining
+versus linear probing</h3>
+<p><strong>Chaining:</strong> slot 2 holds a chain such as
+<code>7 -&gt; 12 -&gt; 17</code>. To search 17, inspect that bucket and
+compare along the chain until the key is found or the chain ends. With
+good distribution, expected lookup is O(1 + α); a single long chain can
+require Θ(n). Deleting 12 unlinks it without changing where 17 is
+stored.</p>
+<p><strong>Linear probing:</strong> test
+<code>h(k), (h(k)+1) % m, (h(k)+2) % m, ...</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Insert</th>
+<th style="text-align: right;">Starting slot</th>
+<th>Probe and placement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td style="text-align: right;">2</td>
+<td>2 empty, place 7</td>
+</tr>
+<tr>
+<td>12</td>
+<td style="text-align: right;">2</td>
+<td>2 occupied, place at 3</td>
+</tr>
+<tr>
+<td>17</td>
+<td style="text-align: right;">2</td>
+<td>2 and 3 occupied, place at 4</td>
+</tr>
+</tbody>
+</table>
+<p>Searching 17 checks slots 2, 3, 4. Searching 22 checks 2, 3, 4, then
+wraps to 0; if 0 was never occupied, the search stops as absent. The
+occupied run is a <strong>cluster</strong>; long clusters increase probe
+work.</p>
+<h3 id="deletion-probing-and-cost">Deletion, probing, and cost</h3>
+<p>Suppose 12 is removed from slot 3. If slot 3 becomes “never used,” a
+search for 17 could stop there and incorrectly report absent. Mark slot
+3 <strong>deleted</strong> (a tombstone): search continues past it.
+During insertion, a tombstone may be reused, but when duplicates are not
+allowed, continue searching as required to ensure the key is not already
+later in the probe sequence. A full table or a probe sequence that does
+not cover every slot must be detected to avoid an infinite loop.</p>
+<p>Quadratic probing changes the probe offsets according to a quadratic
+rule; it does not necessarily visit all slots. Double hashing uses
+<code>(h(k) + i * step(k)) % m</code>, for <code>i = 0, 1, ...</code>; a
+step relatively prime to <code>m</code> visits every slot. For example,
+with <code>m = 5</code>, starting at 2 and step 2 gives 2, 4, 1, 3,
+0.</p>
+<p><strong>Load-factor question:</strong> if a table has 11 slots and
+contains 7 live keys, <code>α = 7/11 ≈ 0.636</code>. Tombstones are not
+live keys, but they still affect the length of probe sequences. A high
+load factor does not identify any particular key’s slot; use the stated
+hash function and collision rule for that.</p>
+<p>Under suitable hashing and load assumptions, operations have expected
+O(1) time; in a bad collision pattern they can take O(n). Resizing
+requires rehashing entries into a new table, so one resize can take
+Θ(n), even when amortized insertion is expected O(1). Do not confuse
+expected, amortized and worst-case bounds.</p>
+<p><strong>Cantonese:</strong> 碰撞即兩個不同 key 去同一個位置；刪除
+open addressing 的資料時，不能隨便把位置當成「從未用過」。</p>
+<p><strong>Exam checklist:</strong> write table size and hash function,
+show every probe including wraparound, calculate α, and specify whether
+deleted slots are tombstones.</p>
+<p><strong>Revision note:</strong> The remaining course topics were
+expanded with worked traces, running-time reasoning, boundary cases and
+exam checklists.</p>
+<h2 id="quick-comparison">Quick comparison</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Operation / method</th>
+<th style="text-align: right;">Time</th>
+<th>Important condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Array index</td>
+<td style="text-align: right;">O(1)</td>
+<td>Valid index</td>
+</tr>
+<tr>
+<td>Linked-list search</td>
+<td style="text-align: right;">O(n)</td>
+<td>Must follow links</td>
+</tr>
+<tr>
+<td>Linear search</td>
+<td style="text-align: right;">O(n)</td>
+<td>No ordering needed</td>
+</tr>
+<tr>
+<td>Binary search</td>
+<td style="text-align: right;">O(log n)</td>
+<td>Sorted, random-access array</td>
+</tr>
+<tr>
+<td>Stack push/pop, queue enqueue/dequeue</td>
+<td style="text-align: right;">O(1)</td>
+<td>Suitable implementation; resizable array push is amortized</td>
+</tr>
+<tr>
+<td>BST search/insert</td>
+<td style="text-align: right;">O(h)</td>
+<td>Worst O(n); balanced height O(log n)</td>
+</tr>
+<tr>
+<td>Heap insert/remove extreme</td>
+<td style="text-align: right;">O(log n)</td>
+<td>Complete heap with order property</td>
+</tr>
+<tr>
+<td>Hash-table lookup</td>
+<td style="text-align: right;">Expected O(1)</td>
+<td>Suitable hashing/load assumptions; worst O(n)</td>
+</tr>
+<tr>
+<td>Bubble, insertion, selection</td>
+<td style="text-align: right;">O(n²) worst</td>
+<td>Bubble and insertion may be O(n) on sorted input</td>
+</tr>
+<tr>
+<td>Merge sort</td>
+<td style="text-align: right;">Θ(n log n)</td>
+<td>Standard merge, O(n) extra array space</td>
+</tr>
+<tr>
+<td>Quicksort</td>
+<td style="text-align: right;">O(n log n) average; O(n²) worst</td>
+<td>Depends on partition behavior</td>
+</tr>
+<tr>
+<td>Heap sort</td>
+<td style="text-align: right;">O(n log n)</td>
+<td>Standard in-place heap implementation</td>
+</tr>
+</tbody>
+</table>
+<p><code>n</code> is the number of items, <code>h</code> is tree height,
+and <code>k</code> is the number of selected items or input runs where
+stated. O(1) amortized means occasional expensive resizing is averaged
+over a sequence of operations; it is not a guarantee that every
+individual operation is constant-time.</p>
+    </article>
+  </main>
+</body>
+</html>
