@@ -1,8 +1,13 @@
 "use strict";
 
 (function () {
-  const data = window.COMP2011_ALGORITHMS || [];
-  if (!data.length) return;
+  let initialized = false;
+
+  function boot() {
+    if (initialized) return;
+    const data = window.COMP2011_ALGORITHMS || [];
+    if (!data.length) return;
+    initialized = true;
 
   const navEl = document.getElementById("algo-nav");
   const countEl = document.getElementById("algo-count");
@@ -133,11 +138,19 @@
 
   function selectAlgorithm(id) {
     currentId = id;
-    if (history.replaceState) {
-      history.replaceState(null, "", "#" + id);
-    }
     renderDetail();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    try {
+      if (history.replaceState) {
+        history.replaceState(null, "", location.pathname + location.search + "#" + id);
+      }
+    } catch (_) {
+      // Ignore history errors in sandboxed/proxy previews like htmlpreview.github.io
+    }
+    try {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (_) {
+      window.scrollTo(0, 0);
+    }
   }
 
   searchEl.addEventListener("input", () => {
@@ -182,4 +195,12 @@
 
   renderNav();
   renderDetail();
+  }
+
+  boot();
+  if (!initialized) {
+    window.addEventListener("load", boot);
+    setTimeout(boot, 50);
+    setTimeout(boot, 300);
+  }
 })();
