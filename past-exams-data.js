@@ -919,5 +919,150 @@ public void add(int value) {
         }
     }
 }`
+  },
+  {
+    id: "pred-is-complete",
+    group: "PREDICTED QUESTIONS (LEC 9–12 & TUT)",
+    lec: "TreeAlgorithms.java Q1(b) · 高難度 Θ(n)",
+    title: "P8: isComplete(Node root) (檢查係咪完全二元樹 — 零 import)",
+    subtitle: "功課用咗 java.util.ArrayDeque，考試唔俾 import！用 size(root) + Node[] Queue 解決",
+    time: "Θ(n)",
+    space: "O(n)",
+    story: "完全二元樹 (Complete Binary Tree) 嘅規則好似戲院坐人：由第一排到最後一排、由左至右坐滿，中間唔准跳空位！一旦見到任何一個「空位」(null child)，之後就**絕對唔可以再見到任何實心節點**！因為考試唔俾用 `ArrayDeque`，我哋先用 `O(n)` 計一次總節點數 `n = size(root)`，開一個啱啱好大細嘅 `Node[] q = new Node[n]` 做 BFS！",
+    logic: [
+      "如果 `root == null` 回傳 `true`。",
+      "先呼叫 `int n = size(root)`（`O(n)`），開 `Node[] q = new Node[n]`，`head = 0, tail = 0`，並設 `boolean seenNull = false`。",
+      "BFS 逐個節點取出：檢查 `cur.left`（若唔係 null 且 `seenNull == true`，即刻回傳 `false`！若係 null 就設 `seenNull = true`）。",
+      "對 `cur.right` 做完全一樣嘅檢查：有左無右 OK（`seenNull` 變 `true`），但無左有右（右仔非 null 但之前已經 `seenNull`）就會即刻回傳 `false`！"
+    ],
+    example: "樹: 1 (左 2, 右 3)，2 (無左仔, 右 4)：\n1) 睇 1: 推入 2, 3\n2) 睇 2: 左係 null -> seenNull = true；右係 4 (非 null 但 seenNull==true！) -> false！",
+    code: `public static boolean isComplete(Node root) {
+    if (root == null) return true;
+    int n = size(root);
+    Node[] q = new Node[n];
+    int head = 0, tail = 0;
+    q[tail++] = root;
+    boolean seenNull = false;
+
+    while (head < tail) {
+        Node cur = q[head++];
+        if (cur.left != null) {
+            if (seenNull) return false;
+            q[tail++] = cur.left;
+        } else {
+            seenNull = true;
+        }
+        if (cur.right != null) {
+            if (seenNull) return false;
+            q[tail++] = cur.right;
+        } else {
+            seenNull = true;
+        }
+    }
+    return true;
+}
+
+private static int size(Node root) {
+    if (root == null) return 0;
+    return 1 + size(root.left) + size(root.right);
+}`
+  },
+  {
+    id: "pred-count-one-child",
+    group: "PREDICTED QUESTIONS (LEC 9–12 & TUT)",
+    lec: "TreeAlgorithms.java Q1(a) · Θ(n)",
+    title: "P9: countOneChildNodes & countFullNodes (數單親/雙親節點)",
+    subtitle: "用 XOR 邏輯 (left == null) != (right == null) 一行判斷「得一個仔」",
+    time: "Θ(n)",
+    space: "O(h)",
+    story: "喺 `TreeAlgorithms.java` Q1(a) 入面有幾個小題目：數葉節點、數「兩個仔都有」(Full Nodes)、同數「啱啱好得一個仔」(One-Child Nodes)。最乾淨嘅寫法係用 Java 嘅 `!=` 當成 XOR：`(root.left == null) != (root.right == null)`，即係「一邊係空、另一邊唔係空」，就啱啱好得一個仔！",
+    logic: [
+      "Base Case：`if (root == null) return 0;`。",
+      "當前節點貢獻：`int cur = ((root.left == null) != (root.right == null)) ? 1 : 0;`。",
+      "回傳 `cur + countOneChildNodes(root.left) + countOneChildNodes(root.right)`。"
+    ],
+    example: "樹: 1 (左 2, 右 3), 2 (左 4, 右 null), 3 (無仔)\n1 有 2 個仔(0) + 2 得 1 個仔(1) + 3 無仔(0) + 4 無仔(0) = 1！",
+    code: `public static int countOneChildNodes(Node root) {
+    if (root == null) return 0;
+    int cur = ((root.left == null) != (root.right == null)) ? 1 : 0;
+    return cur + countOneChildNodes(root.left) + countOneChildNodes(root.right);
+}`
+  },
+  {
+    id: "pred-adaptive-mergesort",
+    group: "PREDICTED QUESTIONS (LEC 9–12 & TUT)",
+    lec: "MergesortExercises.java Ex 3 · 進階優化",
+    title: "P10: Adaptive Merge Sort (利用已有順序將 Best Case 變 O(n))",
+    subtitle: "如果左半尾 <= 右半頭，代表兩邊加埋已經排好，直接跳過 merge！",
+    time: "Best O(n), Worst Θ(n log n)",
+    space: "O(n)",
+    story: "功課 `MergesortExercises.java` Ex 3 問：點解標準 Merge Sort 對 `[1, 2, 3, 4, 5, 6, 7, 8]` 依然要 `Θ(n log n)`？因為佢每次都照 copy 去 `aux` 再 merge！只要喺 `merge` 之前加一句檢查：`if (a[mid - 1] <= a[mid]) return;`，咁對於已經排好序嘅陣列，每次只比較 1 次就跳過成個 `merge`，總比較次數變成 `n - 1` 次，即刻變 `O(n)`！",
+    logic: [
+      "採用 `[lo, hi)` 半開區間寫法：`if (hi - lo <= 1) return;`。",
+      "遞迴排好 `[lo, mid)` 同 `[mid, hi)`。",
+      "關鍵優化：`if (a[mid - 1] <= a[mid]) return;`（左邊最大 <= 右邊最細，唔使 merge！）。",
+      "用 `for` loop 手動複製去 `aux`（唔好用 `Arrays.copyOfRange` 或 `System.arraycopy` 以外嘅 library，手寫 loop 最穩陣）。"
+    ],
+    example: "a = [1, 2, 3, 4, 5, 6, 7, 8]\n每次都觸發 a[mid - 1] <= a[mid] 提早 return -> 零次寫入 aux -> O(n)！",
+    code: `public static void adaptiveMergeSort(int[] a) {
+    if (a == null || a.length <= 1) return;
+    sortAdaptive(a, new int[a.length], 0, a.length);
+}
+
+private static void sortAdaptive(int[] a, int[] aux, int lo, int hi) {
+    if (hi - lo <= 1) return;
+    int mid = lo + (hi - lo) / 2;
+    sortAdaptive(a, aux, lo, mid);
+    sortAdaptive(a, aux, mid, hi);
+    if (a[mid - 1] <= a[mid]) return; // 已經有序，跳過 merge！
+
+    for (int p = lo; p < hi; p++) aux[p] = a[p];
+    int i = lo, j = mid;
+    for (int k = lo; k < hi; k++) {
+        if (i == mid) a[k] = aux[j++];
+        else if (j == hi) a[k] = aux[i++];
+        else if (aux[i] <= aux[j]) a[k] = aux[i++];
+        else a[k] = aux[j++];
+    }
+}`
+  },
+  {
+    id: "pred-quickselect",
+    group: "PREDICTED QUESTIONS (LEC 9–12 & TUT)",
+    lec: "QuicksortExercises.java Ex 2 · 平均 O(n)",
+    title: "P11: Quickselect kthSmallest (半開區間 [lo, hi) 搵第 k 細)",
+    subtitle: "唔用 Heap，靠 Partition 每次斬走一半，平均 O(n) 搵到第 k 細！",
+    time: "Avg O(n), Worst O(n^2)",
+    space: "O(1)",
+    story: "喺 `QuicksortExercises.java` Ex 2 入面，你要喺 `[lo, hi)` 半開區間寫 `kthSmallest(int[] a, int k)`。用 `a[hi - 1]` 做 pivot 做完 Lomuto partition 後，pivot 會企喺最終位置 `p`。如果 `p == k - 1` 就中！如果 `k - 1 < p` 就只向 `[lo, p)` 搵；否則只向 `[p + 1, hi)` 搵！",
+    logic: [
+      "檢查合法性：`if (k < 1 || k > a.length) throw new IllegalArgumentException();`。",
+      "設 `target = k - 1, lo = 0, hi = a.length`。",
+      "當 `hi - lo > 1`：呼叫 `p = partition(a, lo, hi)`；若 `p == target` 回傳 `a[p]`；若 `target < p` 設 `hi = p`；否則 `lo = p + 1`。"
+    ],
+    example: "a = [7, 2, 6, 3, 5, 1, 4], k = 4 (target = 3)\n1) pivot = 4 -> 分完 4 企喺 index 3 == target -> 即刻回傳 4！",
+    code: `public static int quickSelect(int[] a, int k) {
+    if (k < 1 || k > a.length) throw new IllegalArgumentException();
+    int target = k - 1, lo = 0, hi = a.length;
+    while (hi - lo > 1) {
+        int p = partitionHalfOpen(a, lo, hi);
+        if (p == target) return a[p];
+        if (target < p) hi = p;
+        else lo = p + 1;
+    }
+    return a[lo];
+}
+
+private static int partitionHalfOpen(int[] a, int lo, int hi) {
+    int pivot = a[hi - 1], b = lo;
+    for (int i = lo; i < hi - 1; i++) {
+        if (a[i] <= pivot) {
+            int t = a[b]; a[b] = a[i]; a[i] = t;
+            b++;
+        }
+    }
+    int t = a[b]; a[b] = a[hi - 1]; a[hi - 1] = t;
+    return b;
+}`
   }
 ];
