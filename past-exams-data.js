@@ -5,48 +5,81 @@ window.COMP2011_ALGORITHMS = [
   {
     id: "exam-cheatsheet-summary",
     group: "EXAM CHEAT SHEET (必用套路總結)",
-    lec: "考前必睇 · 5 大題型模板",
-    title: "考試必用 Method 與 Value Setup 總整理",
-    subtitle: "Tree 邊界點設？Heap 幾時用 Min 定 Max？唔准 import 點用 Stack/Queue？睇晒呢頁就夠！",
+    lec: "考前必睇 · Coding + Solving Concepts",
+    title: "考試必用 Coding Concepts 與 Solving Concepts 總整理",
+    subtitle: "零 emoji、每個重點都附獨立 Code Box 同實際數字 Example，方便直接溫習！",
     time: "O(1) ~ O(n log n) 速查",
     space: "純 Array / Node (零 import)",
-    story: "每次考 COMP2011 唔俾 import 任何 library，其實 90% 題目都係用果幾招固定「Value Setup + 模板」！記熟下面 5 個表：見到 Tree 條件題即刻諗 `Long.MIN_VALUE/MAX_VALUE` + `-2` 哨兵；見到 Top-K 即刻諗「搵最細用 Max-Heap、搵最大用 Min-Heap」；見到唔俾用 HashMap 即刻諗 `sortedIndices` + Binary Search！",
+    story: "COMP2011 唔俾用任何 library，但只要記熟下面兩大類套路：(1) Coding Concepts（防負數、防溢位、哨兵數值、零 import 陣列模擬）同 (2) Solving Concepts（Sorting + Binary Search、Tree 兩種遞迴、Heap siftDown / Top-K / Two Heaps），90% 考試難題都可以直接套用！",
     logic: [
-      "🌳 Tree (BST / AVL / Red-Black)：永遠用 `long min = Long.MIN_VALUE, max = Long.MAX_VALUE`（防 `Integer.MIN_VALUE` 撞邊界！）。高度定義記住 `null -> -1, leaf -> 0`（Lec 9）或 `null -> 0`（tree.java）；做 `isAVLTree` / `isRedBlackTree` 時，用**單次 Postorder** 回傳高度（`>= -1`）或 `-2`（代表違規失敗），先至做到最優 `Θ(n)`！",
-      "⛰️ Heap（陣列公式）：老竇 `(i - 1) / 2`、左仔 `2 * i + 1`、右仔 `2 * i + 2`、最後一個非葉 `n / 2 - 1`。用 `while (true)` 迭代版 `siftDown` 做到 `O(1)` 空間。口訣：**搵第 K 細 / 最細 K 個 -> 用大細為 K 嘅 Max-Heap；搵第 K 大 / 最大 K 個 -> 用 Min-Heap！** Two Heaps 記住 `0 <= leftMax.size - rightMin.size <= 1`，計中位數用 `((double) a + (double) b) / 2.0` 防溢位。",
-      "📊 Array & Sorting：計逆序對 (Inversions) 用 Merge Sort 加 `count += (mid - i + 1)`；代替 HashMap 搵重複/次數/配對用 `sortedIndices` (Merge Sort index) + `lowerBound` / Two Pointers（`O(n log n)`）；有正負抵銷（如 T/F 相等）用 Prefix Sum + `first[2*n + 1]` 加 `+n` offset；最少比較搵 Max/Min 用兩兩對戰（`⌈3n/2⌉ - 2`）。",
-      "🧱 Stack, Queue & Linked List：唔用 `java.util` 時，Array Stack = `int[] st = new int[n]; int top = 0;`（push `st[top++]`, pop `st[--top]`）；Array Queue = `Node[] q = new Node[n]; int head = 0, tail = 0;`（入隊 `q[tail++]`, 出隊 `q[head++]`）。Linked List 拆組/合併用 `dummy` 假頭，記得 `insertFirst`/`removeFirst` 都要 check `tail` 同最後 `tail.next = null`。",
-      "🔑 Hashing：防負數 hash 公式 `((k % m) + m) % m`。Open Addressing 記住三種狀態：`0 = EMPTY, 1 = OCCUPIED, 2 = DELETED`，`insert` 時記低 `firstDeleted` 但要探測到 `EMPTY` 確認冇重複先插。"
+      {
+        heading: "Coding Concept 1: 防負數取餘數 ((k % m) + m) % m",
+        text: "喺 Java 入面，負數做 `%` 會出負數（例如 `-3 % 7 == -3`），直接用嚟做陣列 index 會 `ArrayIndexOutOfBoundsException`！先 `% m` 將範圍縮到 `(-m, m)`，加 `m` 變正數，再 `% m` 就會穩陣落喺 `[0, m - 1]`。",
+        code: `int idx = ((k % m) + m) % m;`,
+        example: "假設 m = 7, k = -10：\n(-10 % 7) = -3\n(-3 + 7) = 4\n4 % 7 = 4 -> 合法 index 4！"
+      },
+      {
+        heading: "Coding Concept 2: 防溢位中點與平均值 (lo + (hi - lo) / 2 與 double 強轉)",
+        text: "如果 `lo` 同 `hi` 好大，`(lo + hi)` 可能會爆 `int` 上限變負數；用 `lo + (hi - lo) / 2` 就永遠唔會溢位。計 Two Heaps 中位數 `(a + b) / 2.0` 亦一樣，要先轉 `(double)` 先加。",
+        code: `int mid = lo + (hi - lo) / 2;\ndouble med = ((double) a + (double) b) / 2.0;`,
+        example: "lo = 2_000_000_000, hi = 2_100_000_000：\n(lo + hi) 會溢位變負數！\nlo + (hi - lo) / 2 = 2_050_000_000（正確）。"
+      },
+      {
+        heading: "Coding Concept 3: 樹邊界用 Long.MIN_VALUE / Long.MAX_VALUE",
+        text: "做 `isBST` / `isAVLTree` / `isRedBlackTree` 時，節點嘅 `key` 係 `int`，佢自己有可能真係等於 `Integer.MIN_VALUE`。如果用 `int min = Integer.MIN_VALUE` 做起點，條件 `node.key <= min` 就會誤判！改用 `long` 邊界就完全安全。",
+        code: `boolean checkBST(Node n, long min, long max) {\n    if (n == null) return true;\n    if (n.key <= min || n.key >= max) return false;\n    return checkBST(n.left, min, n.key) && checkBST(n.right, n.key, max);\n}`,
+        example: "root.key = Integer.MIN_VALUE (-2147483648)：\n用 Long.MIN_VALUE (-9223372036854775808L) 時，\nroot.key > min 成立 -> 正確回傳 true！"
+      },
+      {
+        heading: "Coding Concept 4: 負數奇數檢查 (x & 1) != 0 與 Prefix Sum +n Offset",
+        text: "喺 Java 入面，`-3 % 2 == -1`，寫 `x % 2 == 1` 會漏咗負單數！用 `(x & 1) != 0` 檢查最尾一個 bit，正負單數都啱。另外，計 T/F 相等區間時 `sum` 可以係 `[-n, +n]`，開 `int[2 * n + 1]` 並用 `sum + n` 做 index 就唔會有負數 index。",
+        code: `boolean isOdd = (x & 1) != 0;\nint[] first = new int[2 * n + 1]; // sum = 0 放喺 first[n]`,
+        example: "x = -3: (-3 % 2) == -1 (!= 1)，但 (-3 & 1) == 1 (!= 0) -> true！\nn = 4, sum = -2 -> 存喺 first[-2 + 4] = first[2]。"
+      },
+      {
+        heading: "Coding Concept 5: 零 import 陣列模擬 Stack 與 Queue",
+        text: "考試唔准 import `Stack` 或 `Queue`。用固定大細陣列加指標就夠：",
+        code: `// Array Stack (例如 nextGreater, postToPre, 括號配對)\nint[] stack = new int[n];\nint top = 0;\nstack[top++] = x;   // push\nint v = stack[--top]; // pop\n\n// Array Queue (例如 Level-Order Traversal)\nNode[] q = new Node[n];\nint head = 0, tail = 0;\nq[tail++] = root;   // enqueue\nNode cur = q[head++]; // dequeue`,
+        example: "Stack 推入 10, 20 -> top=2 -> pop 出 20 (top=1)\nQueue 放入 4, 2, 6 -> head=0, tail=3 -> dequeue 先出 4 (head=1)"
+      },
+      {
+        heading: "Solving Concept 1: Sorting + Binary Search / Two Pointers (O(n log n))",
+        text: "當題目唔俾用 `HashMap` 又要求快過 `O(n^2)`（好似 `hashing.java` 同 `2026 Q4 split`），萬能解法係「先排序（用 Merge Sort 或 Heapsort）+ Binary Search / Two Pointers」。仲可以排 `order[]` index 陣列去保留原本位置！可以解決：Two Sum、搵對稱數對 `(x,y)/(y,x)`、搵距離 `<= k` 重複數、檢查兩個 Set 係咪 Disjoint、計出現次數（`upperBound - lowerBound`）。",
+        code: `// 搵 target 出現次數 = upperBound - lowerBound\nint lowerBound(int[] a, int t) {\n    int lo = 0, hi = a.length;\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] >= t) hi = mid;\n        else lo = mid + 1;\n    }\n    return lo;\n}`,
+        example: "a = [10, 20, 20, 20, 30], t = 20\nlowerBound = 1, upperBound = 4 -> 出現 4 - 1 = 3 次。\n2026 Q4 split(a1, a2, s): Heapsort(a2) + 對每個 a1[i] binarySearch(a2, s - a1[i])。"
+      },
+      {
+        heading: "Solving Concept 2: Tree Recursion 兩大必考套路",
+        text: "第一種係 Top-Down 傳邊界：由上而下傳 `(min, max)`（如 `isBST`）。第二種係 Bottom-Up Postorder 回傳高度或哨兵 `-2`：今年考試講明「只俾分俾最優 worst-case 時間」，做 `isAVLTree` 或 `isRedBlackTree` 時千祈唔好喺每個點再呼叫 `height()`（會變 `Θ(n^2)`），要一次過回傳高度（`>= -1`）或者 `-2`（代表違規失敗）做到 `Θ(n)`！",
+        code: `// Optimal Theta(n) AVL 檢查模板 (Lec 9 定義：null = -1, leaf = 0)\nint checkAVL(Node n, long min, long max) {\n    if (n == null) return -1;\n    if (n.key <= min || n.key >= max) return -2;\n    int lh = checkAVL(n.left, min, n.key);\n    if (lh == -2) return -2;\n    int rh = checkAVL(n.right, n.key, max);\n    if (rh == -2 || lh - rh > 1 || rh - lh > 1) return -2;\n    return (lh > rh ? lh : rh) + 1;\n}`,
+        example: "鏈狀樹 10 -> 左 5 -> 左 2：\n2 回傳 0；5 左右高 (0, -1) 差 1 -> 回傳 1；\n10 左右高 (1, -1) 差 2 -> 即刻回傳 -2 (false)！"
+      },
+      {
+        heading: "Solving Concept 3: Heap siftDown 邏輯、Top-K 反轉方向與 Two Heaps",
+        text: "陣列 Heap 公式：老竇 `(i - 1) / 2`，左仔 `2 * i + 1`，右仔 `2 * i + 2`，最後非葉 `n / 2 - 1`。用 `while (true)` 寫 `siftDown` 可做到 `O(1)` extra space。Top-K 口訣：**搵最細 K 個 / 第 K 細 -> 用 size=K 嘅 Max-Heap**（門口放最肥嗰個，見到更細就踢走門口）；**搵最大 K 個 -> 用 size=K 嘅 Min-Heap**。Two Heaps (`MedianStream`) 就係左邊 `leftMax` 裝細嗰半、右邊 `rightMin` 裝大嗰半。",
+        code: `void siftDownMax(int[] h, int size, int i) {\n    while (true) {\n        int big = i, l = 2 * i + 1, r = l + 1;\n        if (l < size && h[l] > h[big]) big = l;\n        if (r < size && h[r] > h[big]) big = r;\n        if (big == i) break;\n        int t = h[i]; h[i] = h[big]; h[big] = t;\n        i = big;\n    }\n}`,
+        example: "搵 [5, 3, 8, 1, 2] 嘅第 3 細 (k=3)：\n建 Max-Heap [8, 3, 5] -> 1 < 8 換走 8 成 [5, 3, 1] -> 2 < 5 換走 5 成 [3, 2, 1]\n門口 heap[0] = 3 (第 3 細)！"
+      },
+      {
+        heading: "Solving Concept 4: Linked List Dummy Node 與 Tail 陷阱",
+        text: "重組或合併鏈表時，用 `dummy` 假頭或者分兩條鏈 (`oddH/oddT`, `evenH/evenT`) 可以避免處理「頭節點係 null」嘅麻煩。如果有 `tail` 指標，記住 `insertFirst`（空鏈時設 `tail = head`）、`removeFirst`（變空時設 `tail = null`）同駁埋兩條鏈後要 `tail.next = null`！",
+        code: `Node dummy = new Node(0);\nNode tail = dummy;\n// ... 逐個駁落 tail.next = cur; tail = cur;\ntail.next = null; // 記得封尾！\nreturn dummy.next;`,
+        example: "paritySort([3, 2, 4, 5])：\nodd 鏈: 3 -> 5，even 鏈: 2 -> 4\noddT.next = evenH; evenT.next = null;\n結果: 3 -> 5 -> 2 -> 4 -> null"
+      }
     ],
-    example: "【考場快速對照表】\n1. 題目話「Optimal Θ(n)」Check AVL / RB Tree -> 單次 Postorder 回傳 height (>= -1) 或 -2 (失敗)\n2. 題目話「O(n log k)」搵第 k 細 -> 建 size=k 嘅 Max-Heap\n3. 題目話「O(1) median, O(log n) add」 -> Two Heaps (leftMax + rightMin)\n4. 題目話「唔准用 HashMap」做統計/配對 -> sortedIndices + Binary Search / Two Pointers\n5. 題目話「O(n) 搵下一個更大 / 消相鄰重複」 -> int[] stack + int top = 0",
-    code: `// 1. Tree 必用 Setup：Long 邊界 + 單次 Θ(n) 哨兵 (-2 = 失敗)
-private static int checkAVL(Node n, long min, long max) {
-    if (n == null) return -1;
-    if (n.key <= min || n.key >= max) return -2;
-    int lh = checkAVL(n.left, min, n.key);
-    int rh = checkAVL(n.right, n.key, max);
-    if (lh == -2 || rh == -2 || lh - rh > 1 || rh - lh > 1) return -2;
-    return (lh > rh ? lh : rh) + 1;
+    example: "【5 分鐘考前對照表】\n1. Optimal Θ(n) 檢查 AVL / Red-Black -> Postorder 回傳 height (>= -1) 或 -2 (失敗)\n2. O(n log k) 搵第 k 細 / 貧富差距 -> size=k 嘅 Max-Heap / Min-Heap\n3. O(log n) add + O(1) median -> Two Heaps (leftMax + rightMin)\n4. 唔准用 HashMap 做統計 / 配對 -> sortedIndices (Merge Sort) + Binary Search / Two Pointers\n5. O(n) 搵下一個更大 / 消相鄰重複 -> int[] stack + int top = 0",
+    code: `// 總結：考試最常手寫嘅 3 個基礎 Helper (零 import)
+private static int hashIndex(int k, int m) {
+    return ((k % m) + m) % m;
 }
 
-// 2. Heap 必用 Setup：while-loop 原地 siftDown (O(1) space)
-private static void siftDownMax(int[] h, int size, int i) {
-    while (true) {
-        int big = i, l = 2 * i + 1, r = l + 1;
-        if (l < size && h[l] > h[big]) big = l;
-        if (r < size && h[r] > h[big]) big = r;
-        if (big == i) break;
-        int t = h[i]; h[i] = h[big]; h[big] = t;
-        i = big;
-    }
+private static void swap(int[] a, int i, int j) {
+    int t = a[i]; a[i] = a[j]; a[j] = t;
 }
 
-// 3. Stack & Queue 必用 Setup (零 import)
-int[] stack = new int[n]; int top = 0;         // push: stack[top++] = x; pop: stack[--top]
-Node[] queue = new Node[n]; int head = 0, tail = 0; // add: queue[tail++] = x; poll: queue[head++]
-
-// 4. Hashing 防負數 Index
-int idx = ((k % m) + m) % m;`
+private static int max(int a, int b) {
+    return a > b ? a : b;
+}`
   },
 
   // ==================== THIS YEAR QUIZ (2026) ====================

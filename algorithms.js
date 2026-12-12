@@ -35,6 +35,20 @@
     currentId = hashId;
   }
 
+  function appendFormattedText(parent, text) {
+    const parts = String(text || "").split(/(`[^`]+`)/g);
+    parts.forEach((part) => {
+      if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
+        const code = document.createElement("code");
+        code.className = "inline-code";
+        code.textContent = part.slice(1, -1);
+        parent.appendChild(code);
+      } else if (part) {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
   function renderNav() {
     navEl.innerHTML = "";
     mobileSelectEl.innerHTML = "";
@@ -112,12 +126,44 @@
       badgesEl.appendChild(b);
     }
 
-    storyEl.textContent = item.story;
+    storyEl.innerHTML = "";
+    appendFormattedText(storyEl, item.story);
 
     logicEl.innerHTML = "";
     item.logic.forEach((step) => {
       const li = document.createElement("li");
-      li.textContent = step;
+      if (typeof step === "string") {
+        appendFormattedText(li, step);
+      } else {
+        const wrap = document.createElement("div");
+        wrap.className = "logic-block";
+        if (step.heading) {
+          const h = document.createElement("strong");
+          h.className = "logic-heading";
+          h.textContent = step.heading;
+          wrap.appendChild(h);
+        }
+        if (step.text) {
+          const p = document.createElement("div");
+          appendFormattedText(p, step.text);
+          wrap.appendChild(p);
+        }
+        if (step.code) {
+          const pre = document.createElement("pre");
+          pre.className = "logic-code";
+          const code = document.createElement("code");
+          code.textContent = step.code;
+          pre.appendChild(code);
+          wrap.appendChild(pre);
+        }
+        if (step.example) {
+          const ex = document.createElement("pre");
+          ex.className = "logic-example";
+          ex.textContent = step.example;
+          wrap.appendChild(ex);
+        }
+        li.appendChild(wrap);
+      }
       logicEl.appendChild(li);
     });
 

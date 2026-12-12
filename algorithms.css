@@ -168,7 +168,51 @@
 }
 
 .algo-card li + li {
-  margin-top: 6px;
+  margin-top: 10px;
+}
+
+.inline-code {
+  padding: 2px 6px;
+  border: 1px solid var(--desert-sand);
+  background: #fffcf8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--espresso);
+}
+
+.logic-block {
+  margin-top: 4px;
+}
+
+.logic-heading {
+  display: block;
+  font-weight: 800;
+  color: var(--espresso);
+  margin-bottom: 4px;
+}
+
+.logic-code {
+  margin: 8px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--desert-sand);
+  background: #2b1812;
+  color: #f8efe6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.logic-example {
+  margin: 6px 0 4px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--golden-chestnut);
+  background: #fffcf8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
 }
 
 .algo-example-box {
