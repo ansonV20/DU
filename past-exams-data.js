@@ -1,6 +1,54 @@
 "use strict";
 
 window.COMP2011_ALGORITHMS = [
+  // ==================== EXAM CHEAT SHEET SUMMARY ====================
+  {
+    id: "exam-cheatsheet-summary",
+    group: "EXAM CHEAT SHEET (必用套路總結)",
+    lec: "考前必睇 · 5 大題型模板",
+    title: "考試必用 Method 與 Value Setup 總整理",
+    subtitle: "Tree 邊界點設？Heap 幾時用 Min 定 Max？唔准 import 點用 Stack/Queue？睇晒呢頁就夠！",
+    time: "O(1) ~ O(n log n) 速查",
+    space: "純 Array / Node (零 import)",
+    story: "每次考 COMP2011 唔俾 import 任何 library，其實 90% 題目都係用果幾招固定「Value Setup + 模板」！記熟下面 5 個表：見到 Tree 條件題即刻諗 `Long.MIN_VALUE/MAX_VALUE` + `-2` 哨兵；見到 Top-K 即刻諗「搵最細用 Max-Heap、搵最大用 Min-Heap」；見到唔俾用 HashMap 即刻諗 `sortedIndices` + Binary Search！",
+    logic: [
+      "🌳 Tree (BST / AVL / Red-Black)：永遠用 `long min = Long.MIN_VALUE, max = Long.MAX_VALUE`（防 `Integer.MIN_VALUE` 撞邊界！）。高度定義記住 `null -> -1, leaf -> 0`（Lec 9）或 `null -> 0`（tree.java）；做 `isAVLTree` / `isRedBlackTree` 時，用**單次 Postorder** 回傳高度（`>= -1`）或 `-2`（代表違規失敗），先至做到最優 `Θ(n)`！",
+      "⛰️ Heap（陣列公式）：老竇 `(i - 1) / 2`、左仔 `2 * i + 1`、右仔 `2 * i + 2`、最後一個非葉 `n / 2 - 1`。用 `while (true)` 迭代版 `siftDown` 做到 `O(1)` 空間。口訣：**搵第 K 細 / 最細 K 個 -> 用大細為 K 嘅 Max-Heap；搵第 K 大 / 最大 K 個 -> 用 Min-Heap！** Two Heaps 記住 `0 <= leftMax.size - rightMin.size <= 1`，計中位數用 `((double) a + (double) b) / 2.0` 防溢位。",
+      "📊 Array & Sorting：計逆序對 (Inversions) 用 Merge Sort 加 `count += (mid - i + 1)`；代替 HashMap 搵重複/次數/配對用 `sortedIndices` (Merge Sort index) + `lowerBound` / Two Pointers（`O(n log n)`）；有正負抵銷（如 T/F 相等）用 Prefix Sum + `first[2*n + 1]` 加 `+n` offset；最少比較搵 Max/Min 用兩兩對戰（`⌈3n/2⌉ - 2`）。",
+      "🧱 Stack, Queue & Linked List：唔用 `java.util` 時，Array Stack = `int[] st = new int[n]; int top = 0;`（push `st[top++]`, pop `st[--top]`）；Array Queue = `Node[] q = new Node[n]; int head = 0, tail = 0;`（入隊 `q[tail++]`, 出隊 `q[head++]`）。Linked List 拆組/合併用 `dummy` 假頭，記得 `insertFirst`/`removeFirst` 都要 check `tail` 同最後 `tail.next = null`。",
+      "🔑 Hashing：防負數 hash 公式 `((k % m) + m) % m`。Open Addressing 記住三種狀態：`0 = EMPTY, 1 = OCCUPIED, 2 = DELETED`，`insert` 時記低 `firstDeleted` 但要探測到 `EMPTY` 確認冇重複先插。"
+    ],
+    example: "【考場快速對照表】\n1. 題目話「Optimal Θ(n)」Check AVL / RB Tree -> 單次 Postorder 回傳 height (>= -1) 或 -2 (失敗)\n2. 題目話「O(n log k)」搵第 k 細 -> 建 size=k 嘅 Max-Heap\n3. 題目話「O(1) median, O(log n) add」 -> Two Heaps (leftMax + rightMin)\n4. 題目話「唔准用 HashMap」做統計/配對 -> sortedIndices + Binary Search / Two Pointers\n5. 題目話「O(n) 搵下一個更大 / 消相鄰重複」 -> int[] stack + int top = 0",
+    code: `// 1. Tree 必用 Setup：Long 邊界 + 單次 Θ(n) 哨兵 (-2 = 失敗)
+private static int checkAVL(Node n, long min, long max) {
+    if (n == null) return -1;
+    if (n.key <= min || n.key >= max) return -2;
+    int lh = checkAVL(n.left, min, n.key);
+    int rh = checkAVL(n.right, n.key, max);
+    if (lh == -2 || rh == -2 || lh - rh > 1 || rh - lh > 1) return -2;
+    return (lh > rh ? lh : rh) + 1;
+}
+
+// 2. Heap 必用 Setup：while-loop 原地 siftDown (O(1) space)
+private static void siftDownMax(int[] h, int size, int i) {
+    while (true) {
+        int big = i, l = 2 * i + 1, r = l + 1;
+        if (l < size && h[l] > h[big]) big = l;
+        if (r < size && h[r] > h[big]) big = r;
+        if (big == i) break;
+        int t = h[i]; h[i] = h[big]; h[big] = t;
+        i = big;
+    }
+}
+
+// 3. Stack & Queue 必用 Setup (零 import)
+int[] stack = new int[n]; int top = 0;         // push: stack[top++] = x; pop: stack[--top]
+Node[] queue = new Node[n]; int head = 0, tail = 0; // add: queue[tail++] = x; poll: queue[head++]
+
+// 4. Hashing 防負數 Index
+int idx = ((k % m) + m) % m;`
+  },
+
   // ==================== THIS YEAR QUIZ (2026) ====================
   {
     id: "quiz2026-q18-height",
@@ -714,22 +762,41 @@ public void add(int value) {
     id: "pred-symmetric-pairs",
     group: "PREDICTED QUESTIONS (LEC 9–12 & TUT)",
     lec: "Lec 12 / hashing.java Q6",
-    title: "P6: Symmetric Pairs in O(n) (搵對稱數對 (x,y) 與 (y,x))",
-    subtitle: "唔用 HashMap 點樣喺 O(n) 搵晒所有反轉數對？",
-    time: "Expected O(n)",
+    title: "P6: Symmetric Pairs (搵對稱數對 (x,y) 與 (y,x))",
+    subtitle: "用 Merge Sort 排好 index + Binary Search 喺 O(n log n) 解決，唔使作 magic hash",
+    time: "O(n log n)",
     space: "O(n)",
-    story: "如果用兩個 for loop 逐對搵要 O(n²)。我哋自己開一個簡單 Hash Table（用 `kx[]`, `ky[]`, `count[]`, `used[]` 四條陣列）將所有 `(x, y)` 存起，跟住逐對問：「`(y, x)` 喺唔喺個表入面？」特別小心 `(x, x)` 自己對自己，要出現至少 2 次先算！",
+    story: "喺 `hashing.java` Q6 入面，直接雙層 loop 要 O(n²)，但如果用返你喺 Q1–Q5 用開嘅「排好 index 再 Binary Search」純演算法，就可以喺 O(n log n) 搞掂，完全唔使作任何 hash constant！只要將所有 (x, y) 按大細（同原位置）排好隊，逐個問 Binary Search：「(y, x) 喺邊度第一次出現？」如果 (x, y) 早過 (y, x) 出現，就收錄佢！",
     logic: [
-      "將 `(x, y)` hash 成一個 index（例如 `(x * 1000003L ^ y) % cap`），用 Linear Probing 存入自製 Hash Table 並計次數。",
-      "再掃一次 `pairs`，查 `(y, x)` 嘅次數：`x == y` 要 `>= 2`，否則 `>= 1`。",
-      "用小陣列去重複後回傳結果。"
+      "用 Merge Sort 對 row index `order[0..n-1]` 按 `(x, y)` 排序（相同 `(x, y)` 時保留原 index 較細者喺前）。",
+      "由 `i = 0` 行到 `n - 1`：用 `lowerBoundPair` 搵 `(x, y)` 第一次出現位，若 `order[selfLo] != i` 代表之前處理過，跳過！",
+      "用 `lowerBoundPair` 同 `upperBoundPair` 搵 `(y, x)`：若 `x == y` 要出現 >= 2 次；若 `x != y` 只需存在且 `i < order[revLo]`（即 `(x, y)` 先出現）就加入結果。"
     ],
-    example: "pairs = [[1, 2], [3, 4], [2, 1]]\n(1,2) 查到 (2,1) 存在 -> 回傳 [[1, 2]]！",
-    code: `// 完整可執行版見 code/study/PredictedExamQuestions.java (findSymmetricPairs)
-private static int mix(int a, int b, int cap) {
-    long h = a * 1000003L ^ b;
-    int idx = (int) (h % cap);
-    return idx < 0 ? idx + cap : idx;
+    example: "pairs = [[1, 2], [3, 4], [2, 1]]\n(1,2) 喺 i=0 出現，(2,1) 喺 i=2 出現 -> 0 < 2 -> 收錄 [1, 2]！\n行到 i=2 (2,1) 時因為 2 > 0 唔會重複收錄！",
+    code: `public static int[][] findSymmetricPairs(int[][] pairs) {
+    int n = pairs.length;
+    if (n < 2) return new int[0][0];
+    int[] order = new int[n];
+    for (int i = 0; i < n; i++) order[i] = i;
+    mergeSortPairs(pairs, order, new int[n], 0, n - 1);
+
+    int[][] tmp = new int[n][2];
+    int count = 0;
+    for (int i = 0; i < n; i++) {
+        int x = pairs[i][0], y = pairs[i][1];
+        int selfLo = lowerBoundPair(pairs, order, x, y);
+        if (order[selfLo] != i) continue;
+        int revLo = lowerBoundPair(pairs, order, y, x);
+        int revHi = upperBoundPair(pairs, order, y, x);
+        if (x == y) {
+            if (revHi - revLo >= 2) { tmp[count][0] = x; tmp[count][1] = y; count++; }
+        } else if (revLo < revHi && i < order[revLo]) {
+            tmp[count][0] = x; tmp[count][1] = y; count++;
+        }
+    }
+    int[][] res = new int[count][2];
+    for (int i = 0; i < count; i++) res[i] = tmp[i];
+    return res;
 }`
   },
   {

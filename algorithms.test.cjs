@@ -31,6 +31,8 @@ test("all algorithm entries have Cantonese story, logic, example, and zero-impor
     assert.ok(typeof algo.code === "string" && algo.code.length > 20, `missing code on ${algo.id}`);
     assert.ok(!/\bimport\s+/.test(algo.code), `Java code must not use import statements in ${algo.id}`);
     assert.ok(!/java\.util\./.test(algo.code), `Java code must not reference java.util in ${algo.id}`);
+    assert.ok(!/\bArrays\./.test(algo.code), `Java code must not use Arrays.* in ${algo.id}`);
+    assert.ok(!/1000003/.test(algo.code), `Java code must not use magic hash constants in ${algo.id}`);
   }
 
   for (const requiredId of [
@@ -62,5 +64,7 @@ test("all past exam entries (2023-2026) have Cantonese logic, examples, and zero
     assert.ok(typeof item.example === "string" && item.example.length > 10);
     assert.ok(!/\bimport\s+/.test(item.code), `no import allowed in ${item.id}`);
     assert.ok(!/java\.util\./.test(item.code), `no java.util allowed in ${item.id}`);
+    assert.ok(!/\bArrays\./.test(item.code), `no Arrays.* allowed in ${item.id}`);
+    assert.ok(!/1000003/.test(item.code), `no magic hash constants allowed in ${item.id}`);
   }
 });

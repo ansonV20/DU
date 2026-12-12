@@ -534,38 +534,64 @@ private static void downMin3(int[][] h, int size, int i) {
       id: "hashing-applications",
       group: "HASHING",
       lec: "Lec 12 / hashing.java",
-      title: "Hashing Applications: Two Sum, Frequency & Nearby Duplicate",
-      subtitle: "唔用 java.util.HashMap，自己手寫雜湊表喺 O(n) 內解決功課難題",
-      time: "Expected O(n)",
+      title: "Index Sorting + Binary Search / Two Pointers (代替 HashMap 嘅純演算法)",
+      subtitle: "唔用 java.util.HashMap 亦唔寫額外 Hash class，用 sortedIndices() 純演算法解決功課難題！",
+      time: "O(n log n)",
       space: "O(n)",
-      story: "喺 `hashing.java` 入面，老師唔准用 `HashMap`，要我哋計出現次數、搵「距離 <= k 嘅重複數」或者「Two Sum (a[i] + a[j] == target)」。只要自己寫一個輕量級嘅 Open-Addressing Hash Map（記住 `key`, `val`, `used` 三條陣列），就可以好似查字典咁 O(1) 問：「我想要嘅另一半出現過未？」",
+      story: "喺 `hashing.java` 入面，老師唔准用 `HashMap`，但我哋亦唔使自己作一個複雜嘅 Hash Table class！COMP2011 嘅標準純演算法招式係：**對「index 陣列」做 Merge Sort**（按 `values[idx]` 由細到大排，相等就按原 index 排）。排好之後，相同數字全部黐埋一齊，搵重複、計次數 (firstExactlyK)、距離 <= k (hasNearbyDuplicate)、甚至 Two Sum（雙指標）全部一清二楚！",
       logic: [
-        "開一個大小大約為 `2 * n + 1` 嘅表（確保 Load Factor <= 0.5，極少撞車）。",
-        "Two Sum：行過每個數 x，問自己嘅 HashMap 有冇 `target - x`；有就即刻回傳，冇就將 `(x, i)` 存入 HashMap。",
-        "Frequency Counting / First Exactly K：用 HashMap 統計每個數出現次數 count，最後再由左到右掃一次原陣列，第一個 `count == k` 就係答案！",
-        "Nearby Duplicate (j - i <= k)：HashMap 存「上次出現位置」，見到重複且 `i - prevIdx <= k` 就回傳 true！"
+        "開 `order[0..n-1]` 存原位置，用 Merge Sort 按 `values[order[i]]` 排序（相等時 `order[i]` 細嘅放前）。",
+        "Nearby Duplicate (`j - i <= k`)：掃一次排好序嘅 `order`，相鄰兩個數如果 `values` 相等且 `order[i] - order[i-1] <= k` 就即刻回傳 `true`！",
+        "First Exactly K：將相鄰相等嘅 `values` 當一組，組長度 `end - start == k` 時睇佢第一次出現位置 `order[start]` 係咪最細。",
+        "Two Sum：用 `left = 0, right = n - 1` 雙指標夾過去，搵到 `values[order[left]] + values[order[right]] == target` 就回傳 `[order[left], order[right]]`！"
       ],
-      example: "a = [2, 7, 11, 15], target = 9：\ni=0 (2): 查 9-2=7 (冇) -> 存 (2 -> 0)\ni=1 (7): 查 9-7=2 (有！喺 index 0) -> 回傳 [0, 1]！",
-      code: `public static int[] twoSumHash(int[] a, int target) {
-    int cap = a.length * 2 + 1;
-    int[] keys = new int[cap];
-    int[] vals = new int[cap];
-    boolean[] used = new boolean[cap];
-
-    for (int i = 0; i < a.length; i++) {
-        int need = target - a[i];
-        int h = ((need % cap) + cap) % cap;
-        while (used[h]) {
-            if (keys[h] == need) return new int[]{vals[h], i};
-            h = (h + 1) % cap;
+      example: "values = [7, 2, 11, 2], k = 2 (Nearby Duplicate)\nsorted order = [1, 3, 0, 2] (對應數值 2, 2, 7, 11)\n相鄰兩個 2 嘅原位置係 1 同 3 -> 3 - 1 = 2 <= k -> 回傳 true！",
+      code: `public static boolean hasNearbyDuplicate(int[] values, int k) {
+    if (k <= 0 || values.length < 2) return false;
+    int[] order = sortedIndices(values);
+    for (int i = 1; i < order.length; i++) {
+        if (values[order[i]] == values[order[i - 1]]
+                && order[i] - order[i - 1] <= k) {
+            return true;
         }
-        int ins = ((a[i] % cap) + cap) % cap;
-        while (used[ins] && keys[ins] != a[i]) ins = (ins + 1) % cap;
-        keys[ins] = a[i];
-        vals[ins] = i;
-        used[ins] = true;
+    }
+    return false;
+}
+
+public static int[] twoSumByIndexSort(int[] values, int target) {
+    int[] order = sortedIndices(values);
+    int l = 0, r = order.length - 1;
+    while (l < r) {
+        int sum = values[order[l]] + values[order[r]];
+        if (sum == target) return new int[]{order[l], order[r]};
+        if (sum < target) l++;
+        else r--;
     }
     return new int[]{-1, -1};
+}
+
+private static int[] sortedIndices(int[] v) {
+    int n = v.length;
+    int[] order = new int[n], tmp = new int[n];
+    for (int i = 0; i < n; i++) order[i] = i;
+    sortIdx(v, order, tmp, 0, n - 1);
+    return order;
+}
+
+private static void sortIdx(int[] v, int[] ord, int[] tmp, int lo, int hi) {
+    if (lo >= hi) return;
+    int mid = lo + (hi - lo) / 2;
+    sortIdx(v, ord, tmp, lo, mid);
+    sortIdx(v, ord, tmp, mid + 1, hi);
+    int i = lo, j = mid + 1, k = lo;
+    while (i <= mid && j <= hi) {
+        boolean leftFirst = v[ord[i]] < v[ord[j]]
+            || (v[ord[i]] == v[ord[j]] && ord[i] < ord[j]);
+        tmp[k++] = leftFirst ? ord[i++] : ord[j++];
+    }
+    while (i <= mid) tmp[k++] = ord[i++];
+    while (j <= hi) tmp[k++] = ord[j++];
+    for (int p = lo; p <= hi; p++) ord[p] = tmp[p];
 }`
     },
 
