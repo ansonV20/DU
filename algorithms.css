@@ -209,6 +209,7 @@
   padding: 10px 12px;
   border-left: 3px solid var(--golden-chestnut);
   background: #fffcf8;
+  color: var(--espresso);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12.5px;
   line-height: 1.55;
