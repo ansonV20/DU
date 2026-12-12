@@ -81,6 +81,65 @@ private static int max(int a, int b) {
     return a > b ? a : b;
 }`
   },
+  {
+    id: "sorting-stability-summary",
+    group: "EXAM CHEAT SHEET (必用套路總結)",
+    lec: "2023 Q2(a) · Sorting 穩定性",
+    title: "各款 Sorting 穩定性總整理 (Stable vs Unstable 反例)",
+    subtitle: "咩係 Stable？即係相同數值（例如 2a 同 2b）排完之後，2a 係咪仲企喺 2b 前面！",
+    time: "考試概念必考",
+    space: "無 emoji · 逐個對比",
+    story: "Stable（穩定）嘅意思係：如果有兩個一樣大嘅數（我哋標記做 `2a` 同 `2b`，原本 `2a` 喺 `2b` 前面），排完序之後 `2a` 仲要企喺 `2b` 前面！Unstable（唔穩定）就係有機會將 `2b` 調咗去 `2a` 前面。注意：就算係 Unstable 嘅算法，喺某啲特殊輸入（例如 `[6a, 6b, 6c]` 全部一樣）都可能啱啱好冇調亂，但只要搵到**一個**調亂嘅反例，佢就係 Unstable！",
+    logic: [
+      {
+        heading: "1. Bubble Sort — Stable（只要用 > ，唔好用 >=）",
+        text: "只喺相鄰左邊嚴格大於右邊 (`a[j] > a[j + 1]`) 先交換，相等唔換，所以 `2a` 永遠唔會越過 `2b`。",
+        example: "Stable: [2a, 2b, 1] -> [2a, 1, 2b] -> [1, 2a, 2b] (2a 仍在 2b 前)\nUnstable 寫法: 若錯寫 >= 會將 2a, 2b 互換變 [2b, 2a, 1]。"
+      },
+      {
+        heading: "2. Insertion Sort — Stable（只要用 > ，唔好用 >=）",
+        text: "新牌向左插入時，遇到 `a[j] == key` 就停低放喺佢右邊，保持原本順序。",
+        example: "Stable: [3, 2a, 2b] -> [2a, 3, 2b] -> [2a, 2b, 3]\nUnstable 寫法: 若 while 錯寫 a[j] >= key，2b 會插到 2a 左邊。"
+      },
+      {
+        heading: "3. Selection Sort — Unstable（遠距離交換會跳過相同值）",
+        text: "雖然 `[6a, 6b, 6c]` 唔會換位睇落冇事，但只要最細嘅數喺後面，前面個 `2a` 就會被一嘢換去後面，跳過咗 `2b`！",
+        example: "Unstable 反例: [2a, 2b, 1]\ni=0 搵到最細 1，同 a[0](2a) 交換 -> [1, 2b, 2a]！(2b 變咗喺 2a 前面)"
+      },
+      {
+        heading: "4. Merge Sort — Stable（合併時相等要「左邊優先」<=）",
+        text: "合併左右兩半時，寫 `a[i] <= a[j]` 先拎左邊；如果錯寫 `<` 就會先拎右邊變 Unstable。",
+        example: "Stable: [2a] 同 [2b] 合併，因 <= 先拎 2a -> [2a, 2b]\nUnstable 寫法: 若錯寫 a[i] < a[j] 會先拎 2b -> [2b, 2a]。"
+      },
+      {
+        heading: "5. Quicksort (Lomuto / Hoare) — Unstable",
+        text: "Partition 過程會做遠距離交換，同一個值好易被掉去另一邊。只得「用額外陣列由左到右分組」嘅 Naive 版先可以寫到 Stable。",
+        example: "Unstable 反例 (Lomuto, pivot = 尾): [2a, 2b, 1]\npivot = 1，掃描時 2a, 2b 都 > 1，最後 pivot(1) 同 a[0](2a) 互換 -> [1, 2b, 2a]！"
+      },
+      {
+        heading: "6. Heap Sort — Unstable（2023 Q2(a) 考過！）",
+        text: "Root 最大值同最後一個元素交換，再 `siftDown`，極容易將原本喺前面嘅相等值推去後面。",
+        example: "Unstable 反例: [2a, 2b, 1] (已經係 Max-Heap)\n1) 2a 同 1 互換 -> [1, 2b, 2a] (2a 鎖定喺尾)\n2) siftDown(1) 同 2b 換 -> [2b, 1, 2a]\n3) 2b 同 1 互換 -> [1, 2b, 2a]！(2b 排咗喺 2a 前面)\n同樣喺 2023 Q2(a) 嘅 [2, 0, 1a, 1b] 亦會令 1b 排喺 1a 前面。"
+      },
+      {
+        heading: "7. Counting Sort & Radix Sort — Stable（必須由右向左放回）",
+        text: "Counting Sort 用前綴和計出每個數嘅最後位置後，必須由 `i = n - 1` 倒數到 `0` 放入 `out[--count[val]]` 先會 Stable；如果由 `0` 到 `n - 1` 放就會反轉順序變 Unstable！Radix Sort 亦依賴呢個穩定性。",
+        example: "Stable (倒序填): [2a, 2b] -> 2b 放尾位 1，2a 放位 0 -> [2a, 2b]\nUnstable (正序填): 2a 先放去尾位 1 -> [2b, 2a]。"
+      },
+      {
+        heading: "8. Shell Sort — Unstable",
+        text: "當 `gap > 1` 時，元素會跨過中間其他元素大步跳，相等元素之間嘅前後次序會被打亂。",
+        example: "Unstable 反例 (gap = 2): [2a, 3, 1, 2b]\n組 (2a, 1) 交換 -> [1, 3, 2a, 2b]；但若係 [2a, 1, 2b, 0] (gap=2)：\n(2a, 2b) 唔換，(1, 0) 換 -> [2a, 0, 2b, 1]，到 gap=1 可能無事；\n反例 [2a, 3, 1, 2b] 若改為 [2a, 3, 1, 2b] gap=2: 2a 與 1 換 -> [1,3,2a,2b]，\n試 [3, 2a, 2b, 1] gap=2: (3, 2b) 換 -> [2b, 2a, 3, 1] -> 2b 已經跳咗去 2a 前面！"
+      }
+    ],
+    example: "考試速記口訣：\nStable (正常標準寫法): Bubble, Insertion, Merge, Counting(倒序), Radix\nUnstable (標準原地寫法): Selection, Quick, Heap, Shell\n\n記住 2023 Q2(a) 陷阱：對 [6, 6, 6] 全部一樣睇唔出唔穩定，對 [2, 0, 1, 1] 就即刻現形！",
+    code: `// 決定 Stability 嘅兩條關鍵符號：
+// 1. Bubble / Insertion：用嚴格大於 (>)，相等唔交換 -> Stable
+if (a[j] > a[j + 1]) swap(a, j, j + 1);
+
+// 2. Merge Sort：用小於等於 (<=)，相等先拎左邊 -> Stable
+tmp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];`
+  },
 
   // ==================== THIS YEAR QUIZ (2026) ====================
   {
